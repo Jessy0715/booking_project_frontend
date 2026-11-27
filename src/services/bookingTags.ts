@@ -5,5 +5,6 @@ export const bookingTagsApi = api.enhanceEndpoints({
   endpoints: {
     searchBookings: { providesTags: ["Booking"] },
     cancelBooking: { invalidatesTags: ["Booking"] },
+    reviewBooking: { invalidatesTags: ["Booking"] },
   },
 });

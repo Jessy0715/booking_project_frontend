@@ -361,6 +361,8 @@ export type RoomDescriptionRequest = {
 export type BookingReviewRequest = {
   /** 審核結果。`approved` 繼續佔用時段，`rejected` 釋出時段。送 `pending` 或其他值回 400。 */
   status: "approved" | "rejected";
+  /** 拒絕原因。`status` 為 `rejected` 時必填（不可只有空白），`approved` 時忽略。 */
+  rejectReason?: string | null;
 };
 export const {
   useGetRoomQuery,

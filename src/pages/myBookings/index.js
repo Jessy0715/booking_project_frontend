@@ -254,6 +254,11 @@ const MyBookings = () => {
                         {b.reason}
                       </div>
                     )}
+                    {b.status === "rejected" && b.rejectReason && (
+                      <div style={{ fontSize: 12, color: "var(--text-secondary)", background: "var(--bg)", border: "1px solid var(--border-light)", borderRadius: "var(--r)", padding: "8px 10px", marginTop: 8, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+                        拒絕原因：{b.rejectReason}
+                      </div>
+                    )}
                   </div>
 
                   {/* 右側：狀態 + 操作 */}

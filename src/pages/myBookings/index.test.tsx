@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "@/utils/renderWithProviders";
 import MyBookings from "./index";
 
-const mockBookings = [
+const mockBookings: Array<Record<string, unknown>> = [
   { id: 1, roomTitle: "自然光棚 A", date: "2026-12-01", timeSlot: "morning", status: "PENDING", reason: "" },
   { id: 2, roomTitle: "黑棚 B", date: "2026-12-02", timeSlot: "night", status: "APPROVED", reason: "" },
 ];
@@ -46,6 +46,24 @@ describe("MyBookings 取消預約確認", () => {
 
     expect(mockCancel).toHaveBeenCalledWith({ id: 1 });
     expect(await screen.findByText("預約已取消")).toBeInTheDocument();
+  });
+});
+
+describe("MyBookings 拒絕原因", () => {
+  afterEach(() => {
+    mockBookings.splice(2);
+  });
+
+  it("被拒絕且有原因時顯示原因，舊資料沒有原因時不顯示該區塊", () => {
+    mockBookings.push(
+      { id: 3, roomTitle: "白棚 C", date: "2026-12-03", timeSlot: "morning", status: "REJECTED", reason: "", rejectReason: "該時段場地維修" },
+      { id: 4, roomTitle: "舊棚 D", date: "2026-12-04", timeSlot: "night", status: "REJECTED", reason: "", rejectReason: null },
+    );
+    renderWithProviders(<MyBookings />, { route: "/myBookings" });
+
+    expect(screen.getByText("舊棚 D")).toBeInTheDocument();
+    expect(screen.getAllByText(/^拒絕原因：/)).toHaveLength(1);
+    expect(screen.getByText("拒絕原因：該時段場地維修")).toBeInTheDocument();
   });
 });
 

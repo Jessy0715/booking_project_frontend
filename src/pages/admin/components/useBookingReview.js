@@ -5,6 +5,7 @@ import {
   useSearchBookingsQuery,
   useReviewBookingMutation,
 } from "@/services/bookingApi.generated";
+import "@/services/bookingTags";
 
 const TIME_SLOT_ORDER = { morning: 0, afternoon: 1, night: 2 };
 const STATUS_ORDER    = { pending: 0, approved: 1, rejected: 2 };
@@ -21,10 +22,10 @@ export const useBookingReview = ({ roomKeyword }) => {
   const { data: roomsData } = useSearchRoomsQuery({ keyword: roomKeyword || undefined, pageSize: 100 });
   const rooms = roomsData?.data ?? [];
 
-  const { data: bookingsData, isError: bookingsError, refetch: refetchBookings } =
+  const { data: bookingsData, isLoading: isBookingsLoading, isError: bookingsError } =
     useSearchBookingsQuery({});
 
-  const [reviewBookingApi] = useReviewBookingMutation();
+  const [reviewBookingApi, { isLoading: isApproving }] = useReviewBookingMutation();
 
   const processedBookings = useMemo(() => {
     const bookings = (bookingsData?.data ?? []).map((b) => ({ ...b, status: b.status?.toLowerCase() }));
@@ -63,11 +64,10 @@ export const useBookingReview = ({ roomKeyword }) => {
   };
   const handleRowsPerPageChange = (value) => { setRowsPerPage(value); setPage(0); };
 
-  const handleReview = async (id, status) => {
+  const handleApprove = async (id) => {
     try {
-      await reviewBookingApi({ id, bookingReviewRequest: { status } }).unwrap();
-      antdMsg.success(status === "approved" ? "已核准" : "已拒絕");
-      refetchBookings();
+      await reviewBookingApi({ id, bookingReviewRequest: { status: "approved" } }).unwrap();
+      antdMsg.success("已核准");
     } catch (err) {
       antdMsg.error(err?.data?.message || "操作失敗");
     }
@@ -77,11 +77,11 @@ export const useBookingReview = ({ roomKeyword }) => {
   const pagedBookings = processedBookings.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);
 
   return {
-    rooms, bookingsError, processedBookings, pagedBookings,
+    rooms, isBookingsLoading, bookingsError, processedBookings, pagedBookings,
     roomFilter, slotFilter, statusFilter,
     handleRoomFilterChange, handleSlotFilterChange, handleStatusFilterChange, handleClearFilters,
     sort, handleSort,
     page, setPage, rowsPerPage, handleRowsPerPageChange, totalPages,
-    handleReview,
+    handleApprove, isApproving,
   };
 };

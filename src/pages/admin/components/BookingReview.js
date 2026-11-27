@@ -1,5 +1,7 @@
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 import { useBookingReview } from "./useBookingReview";
+import { useRejectBooking } from "./useRejectBooking";
+import RejectBookingDialog from "./RejectBookingDialog";
 
 const TIME_SLOT_LABEL = { morning: "上午", afternoon: "下午", night: "晚上" };
 
@@ -42,13 +44,14 @@ const StatusBadge = ({ status }) => {
 const BookingReview = ({ roomKeyword }) => {
   const { isMobile } = useBreakpoint();
   const {
-    rooms, bookingsError, processedBookings, pagedBookings,
+    rooms, isBookingsLoading, bookingsError, processedBookings, pagedBookings,
     roomFilter, slotFilter, statusFilter,
     handleRoomFilterChange, handleSlotFilterChange, handleStatusFilterChange, handleClearFilters,
     sort, handleSort,
     page, setPage, rowsPerPage, handleRowsPerPageChange, totalPages,
-    handleReview,
+    handleApprove, isApproving,
   } = useBookingReview({ roomKeyword });
+  const rejection = useRejectBooking();
 
   const hasFilter = Boolean(roomFilter || slotFilter || statusFilter);
 
@@ -143,7 +146,8 @@ const BookingReview = ({ roomKeyword }) => {
                   {b.status === "pending" ? (
                     <div style={{ display: "flex", gap: 6 }}>
                       <button
-                        onClick={() => handleReview(b.id, "approved")}
+                        onClick={() => handleApprove(b.id)}
+                        disabled={isApproving}
                         style={{ padding: "5px 12px", background: "var(--green-bg)", border: "1px solid var(--green)", borderRadius: 6, fontSize: 12, color: "var(--green)", cursor: "pointer", fontFamily: "var(--font-sans)", fontWeight: 500, transition: "all 0.1s" }}
                         onMouseEnter={(e) => { e.currentTarget.style.background = "oklch(0.90 0.06 145)"; }}
                         onMouseLeave={(e) => { e.currentTarget.style.background = "var(--green-bg)"; }}
@@ -151,7 +155,8 @@ const BookingReview = ({ roomKeyword }) => {
                         核准
                       </button>
                       <button
-                        onClick={() => handleReview(b.id, "rejected")}
+                        onClick={() => rejection.handleOpen(b.id)}
+                        disabled={isApproving}
                         style={{ padding: "5px 12px", background: "oklch(0.97 0.03 15)", border: "1px solid oklch(0.78 0.1 15)", borderRadius: 6, fontSize: 12, color: "oklch(0.42 0.14 15)", cursor: "pointer", fontFamily: "var(--font-sans)", fontWeight: 500, transition: "all 0.1s" }}
                         onMouseEnter={(e) => { e.currentTarget.style.background = "oklch(0.93 0.05 15)"; }}
                         onMouseLeave={(e) => { e.currentTarget.style.background = "oklch(0.97 0.03 15)"; }}
@@ -172,7 +177,14 @@ const BookingReview = ({ roomKeyword }) => {
                 </td>
               </tr>
             )}
-            {!bookingsError && processedBookings.length === 0 && (
+            {isBookingsLoading && (
+              <tr>
+                <td colSpan={7} style={{ textAlign: "center", padding: "48px 0", color: "var(--text-muted)", fontSize: 13 }}>
+                  載入中…
+                </td>
+              </tr>
+            )}
+            {!isBookingsLoading && !bookingsError && processedBookings.length === 0 && (
               <tr>
                 <td colSpan={7} style={{ textAlign: "center", padding: "48px 0", color: "var(--text-muted)", fontSize: 13 }}>
                   {hasFilter ? "查無符合的預約紀錄" : "目前無預約申請"}
@@ -212,6 +224,16 @@ const BookingReview = ({ roomKeyword }) => {
           </div>
         </div>
       )}
+
+      <RejectBookingDialog
+        isOpen={rejection.isOpen}
+        reason={rejection.reason}
+        errorMessage={rejection.errorMessage}
+        isLoading={rejection.isRejecting}
+        onReasonChange={rejection.handleReasonChange}
+        onClose={rejection.handleClose}
+        onConfirm={rejection.handleConfirm}
+      />
     </div>
   );
 };

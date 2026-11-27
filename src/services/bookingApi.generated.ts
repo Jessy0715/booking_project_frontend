@@ -138,6 +138,12 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: () => ({ url: `/api/rooms/options` }),
     }),
+    getDashboardStats: build.query<
+      GetDashboardStatsApiResponse,
+      GetDashboardStatsApiArg
+    >({
+      query: () => ({ url: `/api/admin/stats` }),
+    }),
   }),
   overrideExisting: false,
 });
@@ -252,6 +258,9 @@ export type GetSlotsApiArg = {
 export type GetRoomOptionsApiResponse =
   /** status 200 查詢成功。沒有場地時回空陣列。 */ Blob;
 export type GetRoomOptionsApiArg = void;
+export type GetDashboardStatsApiResponse =
+  /** status 200 查詢成功 */ ApiResponse;
+export type GetDashboardStatsApiArg = void;
 export type PriceResponse = {
   /** 上午價格。未設定時是 `"0"`。 */
   morning: string;
@@ -389,4 +398,6 @@ export const {
   useLazyGetSlotsQuery,
   useGetRoomOptionsQuery,
   useLazyGetRoomOptionsQuery,
+  useGetDashboardStatsQuery,
+  useLazyGetDashboardStatsQuery,
 } = injectedRtkApi;

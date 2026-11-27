@@ -45,6 +45,7 @@ const Header = () => {
     ? [
         { path: "/admin",         label: "後台管理" },
         { path: "/adminCalendar", label: "檢視月曆" },
+        { path: "/adminDashboard", label: "營運儀表板" },
       ]
     : [
         { path: "/roomInfo",    label: "精選空間" },

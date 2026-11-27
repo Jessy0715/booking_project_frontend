@@ -2,6 +2,8 @@ import { useBreakpoint } from "@/hooks/useBreakpoint";
 import { useBookingReview } from "./useBookingReview";
 import { useRejectBooking } from "./useRejectBooking";
 import RejectBookingDialog from "./RejectBookingDialog";
+import BookingFilters from "./BookingFilters";
+import BookingPagination from "./BookingPagination";
 
 const TIME_SLOT_LABEL = { morning: "上午", afternoon: "下午", night: "晚上" };
 
@@ -21,12 +23,6 @@ const COLUMNS = [
   { key: null,        label: "操作" },
 ];
 
-const selectStyle = (hasValue, minWidth) => ({
-  height: 34, padding: "0 10px", border: "1px solid var(--border)", borderRadius: 7,
-  fontSize: 13, fontFamily: "var(--font-sans)", background: "var(--surface)",
-  color: hasValue ? "var(--text)" : "var(--text-muted)", outline: "none", minWidth,
-});
-
 const StatusBadge = ({ status }) => {
   const c = STATUS_CONFIG[status] || {};
   return (
@@ -45,57 +41,23 @@ const BookingReview = ({ roomKeyword }) => {
   const { isMobile } = useBreakpoint();
   const {
     rooms, isBookingsLoading, bookingsError, processedBookings, pagedBookings,
-    roomFilter, slotFilter, statusFilter,
-    handleRoomFilterChange, handleSlotFilterChange, handleStatusFilterChange, handleClearFilters,
+    filters, handleFilterChange, handleClearFilters,
     sort, handleSort,
     page, setPage, rowsPerPage, handleRowsPerPageChange, totalPages,
     handleApprove, isApproving,
   } = useBookingReview({ roomKeyword });
   const rejection = useRejectBooking();
 
-  const hasFilter = Boolean(roomFilter || slotFilter || statusFilter);
+  const hasFilter = Object.values(filters).some(Boolean);
 
   return (
     <div className="page-enter">
-      {/* Filter */}
-      <div style={{ marginBottom: 20, display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
-        <select
-          value={roomFilter}
-          onChange={(e) => handleRoomFilterChange(e.target.value)}
-          style={selectStyle(roomFilter, 160)}
-        >
-          <option value="">全部場地</option>
-          {rooms.map((r) => <option key={r.id} value={String(r.id)}>{r.title}</option>)}
-        </select>
-        <select
-          value={slotFilter}
-          onChange={(e) => handleSlotFilterChange(e.target.value)}
-          style={selectStyle(slotFilter, 120)}
-        >
-          <option value="">全部時段</option>
-          <option value="morning">上午</option>
-          <option value="afternoon">下午</option>
-          <option value="night">晚上</option>
-        </select>
-        <select
-          value={statusFilter}
-          onChange={(e) => handleStatusFilterChange(e.target.value)}
-          style={selectStyle(statusFilter, 120)}
-        >
-          <option value="">全部狀態</option>
-          <option value="pending">審核中</option>
-          <option value="approved">已核准</option>
-          <option value="rejected">已拒絕</option>
-        </select>
-        {hasFilter && (
-          <button
-            onClick={handleClearFilters}
-            style={{ height: 34, padding: "0 14px", border: "1px solid var(--border)", borderRadius: 7, fontSize: 12, fontFamily: "var(--font-sans)", background: "transparent", color: "var(--text-muted)", cursor: "pointer" }}
-          >
-            清除篩選
-          </button>
-        )}
-      </div>
+      <BookingFilters
+        filters={filters}
+        rooms={rooms}
+        onFilterChange={handleFilterChange}
+        onClear={handleClearFilters}
+      />
 
       {/* Table */}
       <div style={{ background: "var(--surface)", border: "1px solid var(--border-light)", borderRadius: "var(--r)", overflow: isMobile ? "auto" : "hidden" }}>
@@ -195,34 +157,15 @@ const BookingReview = ({ roomKeyword }) => {
         </table>
       </div>
 
-      {/* Pagination */}
       {processedBookings.length > 0 && (
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 20, fontSize: 12, color: "var(--text-muted)" }}>
-          <span>
-            共 {processedBookings.length} 筆，第 {page * rowsPerPage + 1}–{Math.min((page + 1) * rowsPerPage, processedBookings.length)} 筆
-          </span>
-          <div style={{ display: "flex", gap: 5, alignItems: "center" }}>
-            <span style={{ marginRight: 4 }}>每頁：</span>
-            <select
-              value={rowsPerPage}
-              onChange={(e) => handleRowsPerPageChange(Number(e.target.value))}
-              style={{ border: "1px solid var(--border)", borderRadius: 6, padding: "3px 6px", fontSize: 12, fontFamily: "var(--font-sans)", background: "var(--surface)", color: "var(--text)", outline: "none", marginRight: 8 }}
-            >
-              {[5, 10, 25].map((n) => <option key={n} value={n}>{n} 筆</option>)}
-            </select>
-            <button className="pg-btn" disabled={page === 0} onClick={() => setPage(0)}>«</button>
-            <button className="pg-btn" disabled={page === 0} onClick={() => setPage((p) => p - 1)}>‹</button>
-            {Array.from({ length: totalPages }, (_, i) => i)
-              .filter((i) => Math.abs(i - page) <= 2)
-              .map((i) => (
-                <button key={i} className={`pg-btn${i === page ? " active" : ""}`} onClick={() => setPage(i)}>
-                  {i + 1}
-                </button>
-              ))}
-            <button className="pg-btn" disabled={page >= totalPages - 1} onClick={() => setPage((p) => p + 1)}>›</button>
-            <button className="pg-btn" disabled={page >= totalPages - 1} onClick={() => setPage(totalPages - 1)}>»</button>
-          </div>
-        </div>
+        <BookingPagination
+          page={page}
+          totalPages={totalPages}
+          total={processedBookings.length}
+          rowsPerPage={rowsPerPage}
+          onPageChange={setPage}
+          onRowsPerPageChange={handleRowsPerPageChange}
+        />
       )}
 
       <RejectBookingDialog

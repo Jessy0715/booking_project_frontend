@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react";
 import { Route, Routes } from "react-router-dom";
 import { renderWithProviders } from "@/utils/renderWithProviders";
-import RequireAdmin from "./RequireAdmin";
+import RequireAdmin from "@/components/RequireAdmin";
 
 const mockAuth: { isLoggedIn: boolean; role: string | null } = { isLoggedIn: true, role: "admin" };
 

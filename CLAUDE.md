@@ -80,7 +80,7 @@ src/
 | Types 檔案 | camelCase + `.types.ts` 結尾 | `auth.types.ts`、`room.types.ts` |
 | Utils 檔案 | camelCase，描述用途 | `formatDate.ts`、`storageUtils.ts` |
 | CSS 檔案 | camelCase | `tokens.css`、`index.css` |
-| 測試檔案 | 與被測檔案同名 + `.test.js` | `RoomCard.test.js` |
+| 測試檔案 | 與被測檔案同名 + `.test.ts(x)`，**統一放在 `src/tests/`**，資料夾結構照被測檔案的路徑；import 一律用 `@/` 別名 | `src/pages/login/index.tsx` → `src/tests/pages/login/index.test.tsx` |
 
 Feature / page 資料夾內的 co-located 檔案，用**簡短的通用名**即可（資料夾已提供 context）：
 

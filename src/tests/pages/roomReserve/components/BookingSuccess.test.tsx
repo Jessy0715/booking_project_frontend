@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import BookingSuccess from "./BookingSuccess";
+import BookingSuccess from "@/pages/roomReserve/components/BookingSuccess";
 
 const summary = {
   roomName: "A 棚",

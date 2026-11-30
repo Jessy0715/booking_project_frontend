@@ -1,4 +1,4 @@
-import { EMPTY_BOOKING_FILTERS, filterBookings, isDateRangeInvalid } from "./bookingFilters";
+import { EMPTY_BOOKING_FILTERS, filterBookings, isDateRangeInvalid } from "@/utils/bookingFilters";
 
 const bookings = [
   { roomId: 1, roomTitle: "Studio A", userName: "王小明", reason: "商品拍攝", date: "2026-12-01", timeSlot: "morning", status: "pending" },

@@ -1,5 +1,5 @@
 import type { BaseQueryApi } from '@reduxjs/toolkit/query'
-import { withSessionExpiry, SESSION_EXPIRED_PATH } from './baseQueryWithAuth'
+import { withSessionExpiry, SESSION_EXPIRED_PATH } from '@/services/baseQueryWithAuth'
 
 const makeApi = () => {
   const dispatch = jest.fn()

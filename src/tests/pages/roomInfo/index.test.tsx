@@ -1,6 +1,6 @@
 import { fireEvent, screen } from "@testing-library/react";
 import { renderWithProviders } from "@/utils/renderWithProviders";
-import RoomInfo from "./index";
+import RoomInfo from "@/pages/roomInfo/index";
 
 const mockRoom = {
   id: 1,

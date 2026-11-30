@@ -2,8 +2,8 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Route, Routes } from "react-router-dom";
 import { renderWithProviders } from "@/utils/renderWithProviders";
-import AdminDashboard from "./index";
-import { currentMonthRange } from "./utils";
+import AdminDashboard from "@/pages/adminDashboard/index";
+import { currentMonthRange } from "@/pages/adminDashboard/utils";
 
 const mockRefetch = jest.fn();
 const mockUseStats = jest.fn();

@@ -1,4 +1,4 @@
-import { normalizeFacility, parseMinCapacity } from "./roomFilters";
+import { normalizeFacility, parseMinCapacity } from "@/utils/roomFilters";
 
 describe("parseMinCapacity", () => {
   it("空白視為不篩選", () => {

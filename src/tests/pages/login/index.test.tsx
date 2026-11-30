@@ -1,6 +1,6 @@
 import { screen } from "@testing-library/react";
 import { renderWithProviders } from "@/utils/renderWithProviders";
-import Login from "./index";
+import Login from "@/pages/login/index";
 
 jest.mock("@/services/bookingApi.generated", () => ({
   useLoginMutation: () => [jest.fn(), { isLoading: false }],

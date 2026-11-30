@@ -1,7 +1,7 @@
 import { screen, waitForElementToBeRemoved } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "@/utils/renderWithProviders";
-import BookingReview from "./BookingReview";
+import BookingReview from "@/pages/admin/components/BookingReview";
 
 const mockReview = jest.fn();
 

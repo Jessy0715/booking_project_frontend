@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "@/utils/renderWithProviders";
-import HeroBanner from "./HeroBanner";
+import HeroBanner from "@/pages/roomInfo/components/HeroBanner";
 
 const mockNavigate = jest.fn();
 jest.mock("react-router-dom", () => ({

@@ -1,7 +1,7 @@
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "@/utils/renderWithProviders";
-import MyBookings from "./index";
+import MyBookings from "@/pages/myBookings/index";
 
 const mockBookings: Array<Record<string, unknown>> = [
   { id: 1, roomTitle: "自然光棚 A", date: "2026-12-01", timeSlot: "morning", status: "PENDING", reason: "" },

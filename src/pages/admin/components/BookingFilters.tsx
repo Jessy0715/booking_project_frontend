@@ -25,14 +25,6 @@ const BookingFilters = ({ filters, rooms, onFilterChange, onClear }: Props) => {
   return (
     <div style={{ marginBottom: 20 }}>
       <div style={{ display: "flex", gap: 10, flexWrap: "wrap", alignItems: "center" }}>
-        <input
-          type="search"
-          aria-label="關鍵字"
-          placeholder="搜尋場地、預約人、事由"
-          value={filters.keyword}
-          onChange={(e) => onFilterChange("keyword", e.target.value)}
-          style={controlStyle(Boolean(filters.keyword), 200)}
-        />
         <select
           aria-label="場地"
           value={filters.roomId}

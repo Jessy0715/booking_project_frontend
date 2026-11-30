@@ -8,6 +8,7 @@ import RoomReserve from "./pages/roomReserve";
 import RentCalendar from "./components/rentCalendar";
 import MyBookings from "./pages/myBookings";
 import NotFound from "./pages/notFound";
+import RequireAdmin from "./components/RequireAdmin";
 const routes = [
   {
     path: "/",
@@ -23,15 +24,15 @@ const routes = [
   },
   {
     path: "/admin",
-    element: <Admin />,
+    element: <RequireAdmin><Admin /></RequireAdmin>,
   },
   {
     path: "/adminDashboard",
-    element: <AdminDashboard />,
+    element: <RequireAdmin><AdminDashboard /></RequireAdmin>,
   },
   {
     path: "/adminCalendar",
-    element: <AdminCalendar />,
+    element: <RequireAdmin><AdminCalendar /></RequireAdmin>,
   },
   {
     path: "/roomInfo",

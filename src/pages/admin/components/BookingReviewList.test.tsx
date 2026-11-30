@@ -42,7 +42,6 @@ describe("BookingReview 篩選與分頁", () => {
   });
 
   it.each([
-    ["關鍵字", () => userEvent.type(screen.getByRole("searchbox", { name: "關鍵字" }), "客戶")],
     ["起始日期", () => userEvent.type(screen.getByLabelText("起始日期"), "2026-12-01")],
     ["狀態", () => userEvent.selectOptions(screen.getByRole("combobox", { name: "狀態" }), "pending")],
   ])("改%s篩選時回到第 1 頁", async (_label, changeFilter) => {
@@ -56,7 +55,7 @@ describe("BookingReview 篩選與分頁", () => {
 
   it("查無結果時顯示提示並收起分頁，清除篩選後還原", async () => {
     renderList();
-    await userEvent.type(screen.getByRole("searchbox", { name: "關鍵字" }), "不存在");
+    await userEvent.type(screen.getByLabelText("起始日期"), "2099-01-01");
 
     expect(screen.getByText("查無符合的預約紀錄")).toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "預約列表分頁" })).not.toBeInTheDocument();

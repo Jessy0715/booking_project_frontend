@@ -5,15 +5,11 @@
 export type TimeSlot = "morning" | "afternoon" | "night";
 
 export type AdminStats = {
+  /** 實際採用的統計期間，格式 yyyy-MM-dd，含頭尾 */
+  from: string;
+  to: string;
   bookings: { total: number; pending: number; approved: number };
-  monthlyRevenue: {
-    /** 格式 YYYY-MM */
-    month: string;
-    bookingCount: number;
-    estimated: number;
-    approved: number;
-    pending: number;
-  };
+  revenue: { estimated: number; approved: number; pending: number };
   rooms: Array<{ roomId: number; roomTitle: string; bookingCount: number }>;
   timeSlots: Array<{ timeSlot: TimeSlot; bookingCount: number }>;
 };

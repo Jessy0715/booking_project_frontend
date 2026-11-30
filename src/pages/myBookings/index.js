@@ -39,7 +39,7 @@ const StatusBadge = ({ status }) => {
 const MyBookings = () => {
   const navigate  = useNavigate();
   const { isMobile } = useBreakpoint();
-  const { id, account, isLoggedIn } = useSelector(state => state.auth);
+  const { id, isLoggedIn } = useSelector(state => state.auth);
 
   const [activeTab, setActiveTab]       = useState("all");
   const [confirmingId, setConfirmingId] = useState(null);
@@ -116,9 +116,6 @@ const MyBookings = () => {
           <h1 style={{ fontFamily: "var(--font-serif)", fontSize: 26, fontWeight: 400, letterSpacing: "0.06em", marginBottom: 10, lineHeight: 1.3 }}>
             我的預約紀錄
           </h1>
-          <div style={{ fontSize: 12, color: "rgba(255,255,255,0.6)" }}>
-            {account} · 共 {bookings.length} 筆
-          </div>
         </div>
       </section>
 

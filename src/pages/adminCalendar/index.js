@@ -56,7 +56,6 @@ const AdminCalendar = () => {
               <span style={{ color }}>{label}</span>
             </span>
           ))}
-          <span style={{ color: "var(--text-muted)", marginLeft: 4 }}>· 點選日期或事件查看詳情</span>
         </div>
 
         {/* ── 時段圖例（for mobile dots） */}

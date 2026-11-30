@@ -18,13 +18,6 @@ describe("filterBookings", () => {
     expect(apply({ roomId: "2", status: "pending" })).toEqual([]);
   });
 
-  it("關鍵字比對場地、預約人、事由，忽略大小寫與頭尾空白", () => {
-    expect(apply({ keyword: " studio " })).toEqual([1]);
-    expect(apply({ keyword: "amy" })).toEqual([2]);
-    expect(apply({ keyword: "商品" })).toEqual([1]);
-    expect(apply({ keyword: "   " })).toEqual([1, 2]);
-  });
-
   it("日期區間包含起訖當天", () => {
     expect(apply({ dateFrom: "2026-12-05" })).toEqual([2]);
     expect(apply({ dateTo: "2026-12-01" })).toEqual([1]);

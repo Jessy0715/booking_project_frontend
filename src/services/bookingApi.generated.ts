@@ -142,7 +142,13 @@ const injectedRtkApi = api.injectEndpoints({
       GetDashboardStatsApiResponse,
       GetDashboardStatsApiArg
     >({
-      query: () => ({ url: `/api/admin/stats` }),
+      query: (queryArg) => ({
+        url: `/api/admin/stats`,
+        params: {
+          from: queryArg["from"],
+          to: queryArg.to,
+        },
+      }),
     }),
   }),
   overrideExisting: false,
@@ -260,7 +266,12 @@ export type GetRoomOptionsApiResponse =
 export type GetRoomOptionsApiArg = void;
 export type GetDashboardStatsApiResponse =
   /** status 200 查詢成功 */ ApiResponse;
-export type GetDashboardStatsApiArg = void;
+export type GetDashboardStatsApiArg = {
+  /** 統計起始日（含），格式 yyyy-MM-dd；不給則為本月月初 */
+  from?: string;
+  /** 統計結束日（含），格式 yyyy-MM-dd；不給則為本月月底 */
+  to?: string;
+};
 export type PriceResponse = {
   /** 上午價格。未設定時是 `"0"`。 */
   morning: string;

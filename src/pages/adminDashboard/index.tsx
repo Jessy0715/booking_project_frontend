@@ -1,17 +1,10 @@
-import { useSelector } from "react-redux";
-import { Navigate } from "react-router-dom";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Header from "@/components/Header";
-import type { RootState } from "@/store";
 import DashboardContent from "./components/DashboardContent";
 
+/** 權限由路由層的 RequireAdmin 把關 */
 const AdminDashboard = () => {
-  const { isLoggedIn, role } = useSelector((state: RootState) => state.auth);
-
-  if (!isLoggedIn) return <Navigate to="/login" replace />;
-  if (role !== "admin") return <Navigate to="/roomInfo" replace />;
-
   return (
     <>
       <Header />

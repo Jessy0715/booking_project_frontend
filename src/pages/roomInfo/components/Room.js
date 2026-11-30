@@ -17,7 +17,6 @@ const selectStyle = {
   height: 34, border: "1px solid var(--border)", borderRadius: 7,
   padding: "0 10px", fontSize: 13, fontFamily: "var(--font-sans)",
   background: "var(--surface)", color: "var(--text)", outline: "none",
-  cursor: "pointer",
 };
 
 const getMinPrice = (room) => {

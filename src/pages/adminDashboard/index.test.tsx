@@ -3,24 +3,21 @@ import userEvent from "@testing-library/user-event";
 import { Route, Routes } from "react-router-dom";
 import { renderWithProviders } from "@/utils/renderWithProviders";
 import AdminDashboard from "./index";
+import { currentMonthRange } from "./utils";
 
-const mockAuth = { isLoggedIn: true, role: "admin" };
 const mockRefetch = jest.fn();
 const mockUseStats = jest.fn();
 
-jest.mock("react-redux", () => ({
-  ...jest.requireActual("react-redux"),
-  useSelector: (selector: (state: unknown) => unknown) => selector({ auth: mockAuth }),
-}));
-
 jest.mock("@/services/bookingApi.generated", () => ({
   useLogoutMutation: () => [jest.fn()],
-  useGetDashboardStatsQuery: () => mockUseStats(),
+  useGetDashboardStatsQuery: (...args: unknown[]) => mockUseStats(...args),
 }));
 
 const stats = {
+  from: "2026-11-01",
+  to: "2026-11-30",
   bookings: { total: 12, pending: 3, approved: 9 },
-  monthlyRevenue: { month: "2026-11", bookingCount: 5, estimated: 15000, approved: 12000, pending: 3000 },
+  revenue: { estimated: 15000, approved: 12000, pending: 3000 },
   rooms: [
     { roomId: 1, roomTitle: "日光大空間", bookingCount: 12 },
     { roomId: 2, roomTitle: "黑棚", bookingCount: 0 },
@@ -45,46 +42,27 @@ const renderPage = () =>
   renderWithProviders(
     <Routes>
       <Route path="/adminDashboard" element={<AdminDashboard />} />
-      <Route path="/login" element={<p>登入頁</p>} />
-      <Route path="/roomInfo" element={<p>場地頁</p>} />
     </Routes>,
     { route: "/adminDashboard" },
   );
 
 beforeEach(() => {
-  Object.assign(mockAuth, { isLoggedIn: true, role: "admin" });
   mockRefetch.mockReset();
   mockUseStats.mockReset();
   mockUseStats.mockReturnValue(queryResult());
 });
 
-describe("AdminDashboard 權限", () => {
-  it("未登入導向登入頁，不呼叫統計 API", () => {
-    Object.assign(mockAuth, { isLoggedIn: false, role: null });
-    renderPage();
-
-    expect(screen.getByText("登入頁")).toBeInTheDocument();
-    expect(mockUseStats).not.toHaveBeenCalled();
-  });
-
-  it("非 admin 導向場地頁，不呼叫統計 API", () => {
-    mockAuth.role = "user";
-    renderPage();
-
-    expect(screen.getByText("場地頁")).toBeInTheDocument();
-    expect(mockUseStats).not.toHaveBeenCalled();
-  });
-});
-
 describe("AdminDashboard 內容", () => {
-  it("顯示 KPI、標示為預估的營收，以及場地與時段筆數", () => {
+  it("顯示 KPI、營收只列已核准與審核中金額，以及場地與時段筆數", () => {
     renderPage();
 
     expect(screen.getByText("12 筆", { selector: "p" })).toBeInTheDocument();
-    expect(screen.getByText("本月預估營收")).toBeInTheDocument();
+    expect(screen.getByText("預估營收")).toBeInTheDocument();
     expect(screen.getByText("NT$ 15,000")).toBeInTheDocument();
-    expect(screen.getByText("2026 年 11 月，共 5 筆有效預約")).toBeInTheDocument();
-    expect(screen.getByText("依使用日期與場地目前單價估算，非實收金額")).toBeInTheDocument();
+    expect(screen.getByText("NT$ 12,000")).toBeInTheDocument();
+    expect(screen.getByText("NT$ 3,000")).toBeInTheDocument();
+    expect(screen.getByText("審核中")).toBeInTheDocument();
+    expect(screen.queryByText(/筆有效預約/)).not.toBeInTheDocument();
 
     const rooms = within(screen.getByRole("list", { name: "場地熱門度" })).getAllByRole("listitem");
     expect(rooms.map((room) => room.textContent)).toEqual(["日光大空間12 筆", "黑棚0 筆"]);
@@ -118,6 +96,40 @@ describe("AdminDashboard 內容", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("統計資料載入失敗");
     await userEvent.click(screen.getByRole("button", { name: "重試" }));
     expect(mockRefetch).toHaveBeenCalledTimes(1);
+  });
+
+  it("預設查本月，起訖欄位帶入本月", () => {
+    const { from, to } = currentMonthRange();
+    renderPage();
+
+    expect(mockUseStats).toHaveBeenLastCalledWith({ from, to }, expect.objectContaining({ skip: false }));
+    expect(screen.getByLabelText("起始日期")).toHaveValue(from);
+    expect(screen.getByLabelText("結束日期")).toHaveValue(to);
+    expect(screen.queryByText(/資料期間/)).not.toBeInTheDocument();
+  });
+
+  it("改期間後用新期間查詢，可按「回到本月」還原", async () => {
+    const { from, to } = currentMonthRange();
+    renderPage();
+
+    const start = screen.getByLabelText("起始日期");
+    await userEvent.clear(start);
+    await userEvent.type(start, "2026-01-01");
+
+    expect(mockUseStats).toHaveBeenLastCalledWith({ from: "2026-01-01", to }, expect.anything());
+    await userEvent.click(screen.getByRole("button", { name: "回到本月" }));
+    expect(mockUseStats).toHaveBeenLastCalledWith({ from, to }, expect.anything());
+  });
+
+  it("起始晚於結束時提示錯誤、不送出查詢", async () => {
+    renderPage();
+
+    const start = screen.getByLabelText("起始日期");
+    await userEvent.clear(start);
+    await userEvent.type(start, "2099-01-01");
+
+    expect(screen.getByRole("alert")).toHaveTextContent("起始日期不能晚於結束日期");
+    expect(mockUseStats).toHaveBeenLastCalledWith(expect.anything(), expect.objectContaining({ skip: true }));
   });
 
   it("重試進行中時按鈕停用", () => {

@@ -5,6 +5,7 @@ import { useBreakpoint } from "@/hooks/useBreakpoint";
 import { useLogoutMutation } from "@/services/bookingApi.generated";
 import { logout } from "@/features/auth/authSlice";
 import { api } from "@/services/emptyApi";
+import ThemeToggleButton from "@/components/ThemeToggleButton";
 
 const Header = () => {
   const navigate   = useNavigate();
@@ -80,7 +81,7 @@ const Header = () => {
     <header style={{
       height: 56, padding: "0 24px",
       display: "flex", alignItems: "center", justifyContent: "space-between",
-      background: "rgba(255,255,255,0.92)",
+      background: "var(--header-bg)",
       backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)",
       borderBottom: "1px solid var(--border-light)",
       position: "sticky", top: 0, zIndex: 200,
@@ -102,13 +103,15 @@ const Header = () => {
         <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
           {navItems.map((item) => <NavLink key={item.path} {...item} />)}
           <div style={{ width: 1, height: 16, background: "var(--border)", margin: "0 8px" }} />
+          <ThemeToggleButton />
           <button className="nav-logout-btn" onClick={handleLogout}>登出</button>
         </div>
       )}
 
       {/* ── Mobile: 漢堡 ────────────────────────────────────── */}
       {isMobile && (
-        <div ref={menuRef} style={{ position: "relative" }}>
+        <div ref={menuRef} style={{ position: "relative", display: "flex", gap: 8 }}>
+          <ThemeToggleButton />
           <button
             onClick={() => setMenuOpen((o) => !o)}
             style={{
@@ -171,11 +174,11 @@ const Header = () => {
                 style={{
                   display: "block", width: "100%", textAlign: "left",
                   padding: "12px 16px", border: "none", background: "transparent",
-                  color: "oklch(0.42 0.14 15)", fontSize: 13,
+                  color: "var(--danger)", fontSize: 13,
                   fontFamily: "var(--font-sans)", cursor: "pointer",
                   transition: "background 0.1s",
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = "oklch(0.97 0.03 15)"; }}
+                onMouseEnter={(e) => { e.currentTarget.style.background = "var(--danger-bg)"; }}
                 onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
               >
                 登出

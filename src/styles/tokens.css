@@ -49,6 +49,11 @@
   --danger-bg:    oklch(0.3 0.05 15);
 }
 
+/* ScopedCssBaseline 包住整個 App 並帶白底；撐滿視窗，避免內容不足時下方露出 body 底色 */
+.MuiScopedCssBaseline-root {
+  min-height: 100vh;
+}
+
 /* ScopedCssBaseline 位於 ThemeProvider 外層，固定套淺色底，深色時需覆寫 */
 :root[data-theme="dark"] .MuiScopedCssBaseline-root {
   background-color: var(--bg);

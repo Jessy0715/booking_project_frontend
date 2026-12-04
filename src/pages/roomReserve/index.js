@@ -11,7 +11,8 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 import { useSelector } from "react-redux";
 import BookingSuccess from "./components/BookingSuccess";
-import { useGetRoomOptionsQuery, useGetSlotsQuery, useCreateBookingMutation } from "@/services/bookingApi.generated";
+import PriceEstimate from "./components/PriceEstimate";
+import { useGetRoomQuery, useGetRoomOptionsQuery, useGetSlotsQuery, useCreateBookingMutation } from "@/services/bookingApi.generated";
 
 const TIME_SLOT_OPTIONS = [
   { value: "morning",   label: "上午 09:00 - 12:00" },
@@ -73,6 +74,14 @@ const RoomReserve = () => {
     { skip: !selectedRoomId || !selectedDate },
   );
   const slotStatus = slotsData?.data ?? {};
+
+  // ── 場地價格（即時試算用） ──────────────────────────────────
+  const watchedTimeSlot = Form.useWatch("timeSlot", form);
+  const { data: roomDetailData, isLoading: roomLoading, isError: roomDetailError } = useGetRoomQuery(
+    { id: selectedRoomId },
+    { skip: !selectedRoomId },
+  );
+  const roomDetail = roomDetailData?.data;
 
   const handleRoomChange  = (v) => { setSelectedRoomId(v || null); form.setFieldValue("timeSlot", undefined); };
   const handleDateChange  = (v) => { setSelectedDate(v ? v.format("YYYY-MM-DD") : null); form.setFieldValue("timeSlot", undefined); };
@@ -317,6 +326,13 @@ const RoomReserve = () => {
                 })}
               />
             </Form.Item>
+
+            <PriceEstimate
+              price={roomDetail?.price}
+              timeSlot={watchedTimeSlot}
+              isLoading={selectedRoomId ? roomLoading : false}
+              isError={roomDetailError}
+            />
 
             <Form.Item label="預約人姓名" name="userName" rules={[{ required: true, message: "請輸入姓名" }]}>
               <Input placeholder="請輸入預約人姓名" disabled={!isAdmin} />

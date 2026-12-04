@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 import { useSearchRoomsQuery } from "@/services/bookingApi.generated";
 import { normalizeFacility, parseMinCapacity } from "@/utils/roomFilters";
+import RoomGallery from "./RoomGallery";
 
 const PAGE_SIZE = 5;
 
@@ -296,15 +297,13 @@ const Room = () => {
             onMouseEnter={(e) => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.boxShadow = "var(--shadow-md)"; }}
             onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--border-light)"; e.currentTarget.style.boxShadow = "none"; }}
           >
-            {/* 圖片 */}
-            <div style={{
-              width: isMobile ? "100%" : 200,
-              height: isMobile ? 180 : 148,
-              flexShrink: 0, borderRadius: 8,
-              backgroundImage: `url(${roomImg})`,
-              backgroundSize: "cover", backgroundPosition: "center",
-              backgroundColor: "var(--bg)",
-            }} />
+            {/* 相簿：後端目前每個場地一張圖，包成陣列交給相簿元件 */}
+            <RoomGallery
+              images={roomImg ? [roomImg] : []}
+              title={title}
+              width={isMobile ? "100%" : 200}
+              height={isMobile ? 180 : 148}
+            />
 
             {/* 資訊 */}
             <div style={{ flex: 1, display: "flex", flexDirection: "column", gap: 8, minWidth: 0 }}>

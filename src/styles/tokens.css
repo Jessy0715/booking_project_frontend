@@ -54,6 +54,10 @@
   min-height: 100vh;
 }
 
+/* 場地相簿：可滑動但隱藏捲軸 */
+.room-gallery-track { scrollbar-width: none; }
+.room-gallery-track::-webkit-scrollbar { display: none; }
+
 /* ScopedCssBaseline 位於 ThemeProvider 外層，固定套淺色底，深色時需覆寫 */
 :root[data-theme="dark"] .MuiScopedCssBaseline-root {
   background-color: var(--bg);

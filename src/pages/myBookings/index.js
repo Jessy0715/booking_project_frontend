@@ -257,7 +257,8 @@ const MyBookings = () => {
                         拒絕原因：{b.rejectReason}
                       </div>
                     )}
-                    {b.status !== "rejected" && (
+                    {/* 只有已核准才能加入行事曆：加進去的行程收不回來，審核中被拒絕會誤導 */}
+                    {b.status === "approved" && (
                       <div style={{ marginTop: 10 }}>
                         <CalendarActions bookingId={b.id} googleCalendarUrl={b.googleCalendarUrl} />
                       </div>

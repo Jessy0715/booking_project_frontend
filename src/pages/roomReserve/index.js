@@ -124,7 +124,6 @@ const RoomReserve = () => {
       refetchSlots();
       setBookingSummary({
         bookingId: createdBooking.id,
-        googleCalendarUrl: createdBooking.googleCalendarUrl,
         roomName: rooms.find(r => r.value === values.roomId)?.label ?? "",
         date: values.date.format("YYYY-MM-DD"),
         timeSlotLabel: TIME_SLOT_OPTIONS.find(o => o.value === values.timeSlot)?.label ?? values.timeSlot,

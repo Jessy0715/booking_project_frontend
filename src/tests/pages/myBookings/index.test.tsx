@@ -73,12 +73,13 @@ describe("MyBookings 加入行事曆", () => {
     mockBookings.splice(2);
   });
 
-  it("被拒絕的預約不提供行事曆操作", () => {
+  it("只有已核准的預約提供行事曆操作，審核中與被拒絕都沒有", () => {
     mockBookings.push({ id: 3, roomTitle: "白棚 C", date: "2026-12-03", timeSlot: "morning", status: "REJECTED", reason: "", googleCalendarUrl: null });
     renderWithProviders(<MyBookings />, { route: "/myBookings" });
 
     expect(screen.getByText("白棚 C")).toBeInTheDocument();
-    expect(screen.getAllByRole("button", { name: "下載行事曆檔 (.ics)" })).toHaveLength(2);
+    // 三筆（審核中、已核准、已拒絕）只有已核准那筆有按鈕
+    expect(screen.getAllByRole("button", { name: "下載行事曆檔 (.ics)" })).toHaveLength(1);
   });
 });
 

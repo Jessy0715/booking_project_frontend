@@ -1,9 +1,7 @@
 import { Link } from "react-router-dom";
-import CalendarActions from "@/components/calendarActions/CalendarActions";
 
 export type BookingSummary = {
   bookingId: number;
-  googleCalendarUrl?: string | null;
   roomName: string;
   date: string;
   timeSlotLabel: string;
@@ -76,9 +74,9 @@ const BookingSuccess = ({ summary, onBookAgain }: Props) => {
         ))}
       </dl>
 
-      <div style={{ marginTop: 20 }}>
-        <CalendarActions bookingId={summary.bookingId} googleCalendarUrl={summary.googleCalendarUrl} />
-      </div>
+      <p style={{ margin: "16px 0 0", fontSize: 13, color: "var(--text-muted)" }}>
+        審核通過後，可在「我的預約」把這筆預約加入行事曆。
+      </p>
 
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 24 }}>
         <Link to="/myBookings" style={{ ...linkStyle, background: "var(--accent)", color: "#fff" }}>

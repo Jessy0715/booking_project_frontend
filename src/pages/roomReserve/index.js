@@ -112,7 +112,7 @@ const RoomReserve = () => {
     }
 
     try {
-      await createBookingApi({
+      const { data: createdBooking } = await createBookingApi({
         bookingCreateRequest: {
           roomId:   values.roomId,
           userName: values.userName,
@@ -123,6 +123,8 @@ const RoomReserve = () => {
       }).unwrap();
       refetchSlots();
       setBookingSummary({
+        bookingId: createdBooking.id,
+        googleCalendarUrl: createdBooking.googleCalendarUrl,
         roomName: rooms.find(r => r.value === values.roomId)?.label ?? "",
         date: values.date.format("YYYY-MM-DD"),
         timeSlotLabel: TIME_SLOT_OPTIONS.find(o => o.value === values.timeSlot)?.label ?? values.timeSlot,

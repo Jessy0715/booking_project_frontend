@@ -13,6 +13,7 @@ const mockCancel = jest.fn();
 jest.mock("@/services/bookingApi.generated", () => ({
   useLogoutMutation: () => [jest.fn()],
   useCancelBookingMutation: () => [mockCancel, { isLoading: false }],
+  useLazyDownloadCalendarQuery: () => [jest.fn(), { isFetching: false }],
   useSearchBookingsQuery: () => ({
     data: { data: mockBookings },
     isLoading: false,
@@ -64,6 +65,20 @@ describe("MyBookings 拒絕原因", () => {
     expect(screen.getByText("舊棚 D")).toBeInTheDocument();
     expect(screen.getAllByText(/^拒絕原因：/)).toHaveLength(1);
     expect(screen.getByText("拒絕原因：該時段場地維修")).toBeInTheDocument();
+  });
+});
+
+describe("MyBookings 加入行事曆", () => {
+  afterEach(() => {
+    mockBookings.splice(2);
+  });
+
+  it("被拒絕的預約不提供行事曆操作", () => {
+    mockBookings.push({ id: 3, roomTitle: "白棚 C", date: "2026-12-03", timeSlot: "morning", status: "REJECTED", reason: "", googleCalendarUrl: null });
+    renderWithProviders(<MyBookings />, { route: "/myBookings" });
+
+    expect(screen.getByText("白棚 C")).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: "下載行事曆檔 (.ics)" })).toHaveLength(2);
   });
 });
 

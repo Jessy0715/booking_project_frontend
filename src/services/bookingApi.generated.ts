@@ -138,6 +138,14 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: () => ({ url: `/api/rooms/options` }),
     }),
+    downloadCalendar: build.query<
+      DownloadCalendarApiResponse,
+      DownloadCalendarApiArg
+    >({
+      query: (queryArg) => ({
+        url: `/api/bookings/${queryArg.id}/calendar.ics`,
+      }),
+    }),
     getDashboardStats: build.query<
       GetDashboardStatsApiResponse,
       GetDashboardStatsApiArg
@@ -264,6 +272,11 @@ export type GetSlotsApiArg = {
 export type GetRoomOptionsApiResponse =
   /** status 200 查詢成功。沒有場地時回空陣列。 */ Blob;
 export type GetRoomOptionsApiArg = void;
+export type DownloadCalendarApiResponse = /** status 200 iCalendar 檔案 */ Blob;
+export type DownloadCalendarApiArg = {
+  /** 預約 id */
+  id: number;
+};
 export type GetDashboardStatsApiResponse =
   /** status 200 查詢成功 */ ApiResponse;
 export type GetDashboardStatsApiArg = {
@@ -409,6 +422,8 @@ export const {
   useLazyGetSlotsQuery,
   useGetRoomOptionsQuery,
   useLazyGetRoomOptionsQuery,
+  useDownloadCalendarQuery,
+  useLazyDownloadCalendarQuery,
   useGetDashboardStatsQuery,
   useLazyGetDashboardStatsQuery,
 } = injectedRtkApi;

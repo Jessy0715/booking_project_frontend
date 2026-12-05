@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import Header from "@/components/Header";
+import CalendarActions from "@/components/calendarActions/CalendarActions";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 import { useSearchBookingsQuery, useCancelBookingMutation } from "@/services/bookingApi.generated";
 import "@/services/bookingTags";
@@ -254,6 +255,11 @@ const MyBookings = () => {
                     {b.status === "rejected" && b.rejectReason && (
                       <div style={{ fontSize: 12, color: "var(--text-secondary)", background: "var(--bg)", border: "1px solid var(--border-light)", borderRadius: "var(--r)", padding: "8px 10px", marginTop: 8, whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
                         拒絕原因：{b.rejectReason}
+                      </div>
+                    )}
+                    {b.status !== "rejected" && (
+                      <div style={{ marginTop: 10 }}>
+                        <CalendarActions bookingId={b.id} googleCalendarUrl={b.googleCalendarUrl} />
                       </div>
                     )}
                   </div>

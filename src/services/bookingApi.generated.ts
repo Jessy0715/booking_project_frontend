@@ -17,6 +17,18 @@ const injectedRtkApi = api.injectEndpoints({
         method: "DELETE",
       }),
     }),
+    add: build.mutation<AddApiResponse, AddApiArg>({
+      query: (queryArg) => ({
+        url: `/api/favorites/${queryArg.roomId}`,
+        method: "PUT",
+      }),
+    }),
+    remove: build.mutation<RemoveApiResponse, RemoveApiArg>({
+      query: (queryArg) => ({
+        url: `/api/favorites/${queryArg.roomId}`,
+        method: "DELETE",
+      }),
+    }),
     uploadImage: build.mutation<UploadImageApiResponse, UploadImageApiArg>({
       query: (queryArg) => ({
         url: `/api/uploads/images`,
@@ -138,6 +150,9 @@ const injectedRtkApi = api.injectEndpoints({
     >({
       query: () => ({ url: `/api/rooms/options` }),
     }),
+    listMine: build.query<ListMineApiResponse, ListMineApiArg>({
+      query: () => ({ url: `/api/favorites` }),
+    }),
     downloadCalendar: build.query<
       DownloadCalendarApiResponse,
       DownloadCalendarApiArg
@@ -179,6 +194,16 @@ export type DeleteRoomApiResponse =
 export type DeleteRoomApiArg = {
   /** 場地 id */
   id: number;
+};
+export type AddApiResponse = /** status 200 OK */ ApiResponse;
+export type AddApiArg = {
+  /** 場地 id */
+  roomId: number;
+};
+export type RemoveApiResponse = /** status 200 OK */ ApiResponse;
+export type RemoveApiArg = {
+  /** 場地 id */
+  roomId: number;
 };
 export type UploadImageApiResponse =
   /** status 201 上傳成功，回圖片網址 */ Blob;
@@ -272,6 +297,8 @@ export type GetSlotsApiArg = {
 export type GetRoomOptionsApiResponse =
   /** status 200 查詢成功。沒有場地時回空陣列。 */ Blob;
 export type GetRoomOptionsApiArg = void;
+export type ListMineApiResponse = /** status 200 OK */ ApiResponse;
+export type ListMineApiArg = void;
 export type DownloadCalendarApiResponse = /** status 200 iCalendar 檔案 */ Blob;
 export type DownloadCalendarApiArg = {
   /** 預約 id */
@@ -402,6 +429,8 @@ export const {
   useLazyGetRoomQuery,
   useUpdateRoomMutation,
   useDeleteRoomMutation,
+  useAddMutation,
+  useRemoveMutation,
   useUploadImageMutation,
   useSearchRoomsQuery,
   useLazySearchRoomsQuery,
@@ -422,6 +451,8 @@ export const {
   useLazyGetSlotsQuery,
   useGetRoomOptionsQuery,
   useLazyGetRoomOptionsQuery,
+  useListMineQuery,
+  useLazyListMineQuery,
   useDownloadCalendarQuery,
   useLazyDownloadCalendarQuery,
   useGetDashboardStatsQuery,

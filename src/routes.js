@@ -9,6 +9,8 @@ import RentCalendar from "./components/rentCalendar";
 import MyBookings from "./pages/myBookings";
 import NotFound from "./pages/notFound";
 import RequireAdmin from "./components/RequireAdmin";
+import RequireLogin from "./components/RequireLogin";
+import Favorites from "./pages/favorites";
 const routes = [
   {
     path: "/",
@@ -49,6 +51,10 @@ const routes = [
   {
     path: "/myBookings",
     element: <MyBookings />,
+  },
+  {
+    path: "/favorites",
+    element: <RequireLogin><Favorites /></RequireLogin>,
   },
   {
     path: "*",

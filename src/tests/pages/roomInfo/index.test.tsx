@@ -14,6 +14,15 @@ const mockRoom = {
   facilities: ["冷氣"],
 };
 
+jest.mock("@/hooks/useFavorites", () => ({
+  useFavorites: () => ({
+    favoriteIds: new Set<number>(),
+    isPending: false,
+    actionError: null,
+    toggleFavorite: jest.fn(),
+  }),
+}));
+
 jest.mock("@/services/bookingApi.generated", () => ({
   useLogoutMutation: () => [jest.fn()],
   useSearchRoomsQuery: () => ({

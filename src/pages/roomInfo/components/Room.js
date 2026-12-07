@@ -4,6 +4,8 @@ import { useNavigate } from "react-router-dom";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 import { useSearchRoomsQuery } from "@/services/bookingApi.generated";
 import { normalizeFacility, parseMinCapacity } from "@/utils/roomFilters";
+import { useFavorites } from "@/hooks/useFavorites";
+import FavoriteButton from "@/components/FavoriteButton";
 import RoomGallery from "./RoomGallery";
 
 const PAGE_SIZE = 5;
@@ -46,6 +48,7 @@ const Room = () => {
     facility: applied.facility,
   });
   const rooms = useMemo(() => data?.data ?? [], [data]);
+  const { favoriteIds, isPending: isFavoritePending, actionError: favoriteError, toggleFavorite } = useFavorites();
 
   const capacityCheck = useMemo(() => parseMinCapacity(capacityDraft), [capacityDraft]);
 
@@ -249,6 +252,10 @@ const Room = () => {
         </Alert>
       )}
 
+      {favoriteError && (
+        <Alert severity="error" sx={{ mb: 2 }}>{favoriteError}</Alert>
+      )}
+
       {isFetching && !isError && (
         <div role="status" style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 12 }}>
           更新中…
@@ -320,12 +327,20 @@ const Room = () => {
                     {title}
                   </span>
                 </div>
-                <button
-                  className="room-book-btn"
-                  onClick={() => navigate("/roomReserve", { state: { roomId: id } })}
-                >
-                  前往預約
-                </button>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+                  <FavoriteButton
+                    title={title}
+                    isFavorite={favoriteIds.has(id)}
+                    isDisabled={isFavoritePending}
+                    onToggle={() => toggleFavorite(id)}
+                  />
+                  <button
+                    className="room-book-btn"
+                    onClick={() => navigate("/roomReserve", { state: { roomId: id } })}
+                  >
+                    前往預約
+                  </button>
+                </div>
               </div>
 
               {/* 說明 */}

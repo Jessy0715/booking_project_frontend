@@ -104,6 +104,13 @@ const injectedRtkApi = api.injectEndpoints({
         body: queryArg.loginRequest,
       }),
     }),
+    recommend: build.mutation<RecommendApiResponse, RecommendApiArg>({
+      query: (queryArg) => ({
+        url: `/api/ai/room-recommendations`,
+        method: "POST",
+        body: queryArg.roomRecommendRequest,
+      }),
+    }),
     generateRoomDescription: build.mutation<
       GenerateRoomDescriptionApiResponse,
       GenerateRoomDescriptionApiArg
@@ -264,6 +271,10 @@ export type LoginApiResponse = /** status 200 登入成功 */ Blob;
 export type LoginApiArg = {
   loginRequest: LoginRequest;
 };
+export type RecommendApiResponse = /** status 200 OK */ ApiResponse;
+export type RecommendApiArg = {
+  roomRecommendRequest: RoomRecommendRequest;
+};
 export type GenerateRoomDescriptionApiResponse =
   /** status 200 生成成功 */ Blob;
 export type GenerateRoomDescriptionApiArg = {
@@ -412,6 +423,10 @@ export type LoginRequest = {
   /** 密碼。區分大小寫。 */
   password: string;
 };
+export type RoomRecommendRequest = {
+  /** 拍攝需求，1～200 字 */
+  requirement: string;
+};
 export type RoomDescriptionRequest = {
   /** 場地名稱。名稱越具體，生成品質越好。 */
   title: string;
@@ -442,6 +457,7 @@ export const {
   useRegisterMutation,
   useLogoutMutation,
   useLoginMutation,
+  useRecommendMutation,
   useGenerateRoomDescriptionMutation,
   useGetBookingQuery,
   useLazyGetBookingQuery,

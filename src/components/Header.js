@@ -53,6 +53,7 @@ const Header = () => {
         { path: "/roomReserve", label: "預約月曆" },
         { path: "/myBookings",  label: "我的預約" },
         { path: "/favorites",   label: "我的收藏" },
+        { path: "/aiRecommend",  label: "AI 推薦" },
       ];
 
   // ── Desktop nav link ──────────────────────────────────────────

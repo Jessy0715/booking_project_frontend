@@ -11,6 +11,7 @@ import NotFound from "./pages/notFound";
 import RequireAdmin from "./components/RequireAdmin";
 import RequireLogin from "./components/RequireLogin";
 import Favorites from "./pages/favorites";
+import AiRecommend from "./pages/aiRecommend";
 const routes = [
   {
     path: "/",
@@ -55,6 +56,10 @@ const routes = [
   {
     path: "/favorites",
     element: <RequireLogin><Favorites /></RequireLogin>,
+  },
+  {
+    path: "/aiRecommend",
+    element: <RequireLogin><AiRecommend /></RequireLogin>,
   },
   {
     path: "*",

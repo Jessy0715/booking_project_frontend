@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import FavoriteButton from "@/components/FavoriteButton";
+import RatingSummary from "@/components/RatingSummary";
 import type { RoomResponse } from "@/services/bookingApi.generated";
 
 type Props = {
@@ -10,7 +11,7 @@ type Props = {
 
 const FavoriteRoomCard = ({ room, isDisabled, onRemove }: Props) => {
   const navigate = useNavigate();
-  const { id, roomImg, title, desc, area, floor, capacity } = room;
+  const { id, roomImg, title, desc, area, floor, capacity, averageRating, reviewCount } = room;
 
   return (
     <li style={{
@@ -37,6 +38,7 @@ const FavoriteRoomCard = ({ room, isDisabled, onRemove }: Props) => {
           <FavoriteButton title={title} isFavorite isDisabled={isDisabled} onToggle={() => onRemove(id)} />
         </div>
         <p style={{ fontSize: 12.5, color: "var(--text-secondary)", lineHeight: 1.6, margin: 0 }}>{desc}</p>
+        <RatingSummary averageRating={averageRating} reviewCount={reviewCount} />
         <span style={{ fontSize: 12, color: "var(--text-muted)" }}>
           {area} 坪 · {floor} · 容納 {capacity} 人
         </span>

@@ -6,7 +6,9 @@ import CalendarActions from "@/components/calendarActions/CalendarActions";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 import { useSearchBookingsQuery, useCancelBookingMutation } from "@/services/bookingApi.generated";
 import "@/services/bookingTags";
+import { isReviewable } from "@/utils/review";
 import CancelBookingDialog from "./components/CancelBookingDialog";
+import ReviewDialog from "./components/ReviewDialog";
 
 const TIME_SLOT_LABEL = { morning: "上午 09:00–12:00", afternoon: "下午 13:00–17:00", night: "晚上 18:00–21:00" };
 const TIME_SLOT_SHORT = { morning: "上午", afternoon: "下午", night: "晚上" };
@@ -44,7 +46,8 @@ const MyBookings = () => {
 
   const [activeTab, setActiveTab]       = useState("all");
   const [confirmingId, setConfirmingId] = useState(null);
-  const [toast, setToast]               = useState({ show: false, msg: "", ok: true });
+  const [reviewingBooking, setReviewingBooking] = useState(null);
+  const [toast, setToast]              = useState({ show: false, msg: "", ok: true });
 
   const showToast = (msg, ok = true) => {
     setToast({ show: true, msg, ok });
@@ -268,6 +271,15 @@ const MyBookings = () => {
                   {/* 右側：狀態 + 操作 */}
                   <div style={{ display: "flex", flexDirection: isMobile ? "row" : "column", alignItems: isMobile ? "center" : "flex-end", justifyContent: isMobile ? "space-between" : "flex-start", gap: 10, flexShrink: 0 }}>
                     <StatusBadge status={b.status} />
+                    {isReviewable(b) && (
+                      <button
+                        type="button"
+                        onClick={() => setReviewingBooking(b)}
+                        style={{ padding: "5px 12px", background: "transparent", border: "1px solid var(--accent)", borderRadius: 6, fontSize: 11, color: "var(--accent)", cursor: "pointer", fontFamily: "var(--font-sans)" }}
+                      >
+                        評價
+                      </button>
+                    )}
                     {b.status === "pending" && (
                       <button
                         onClick={() => setConfirmingId(b.id)}
@@ -294,6 +306,15 @@ const MyBookings = () => {
         onClose={() => setConfirmingId(null)}
         onConfirm={() => handleCancel(confirmingId)}
       />
+
+      {reviewingBooking && (
+        <ReviewDialog
+          bookingId={reviewingBooking.id}
+          roomTitle={reviewingBooking.roomTitle || "未知場地"}
+          onClose={() => setReviewingBooking(null)}
+          onSubmitted={() => { setReviewingBooking(null); showToast("感謝你的評價"); }}
+        />
+      )}
 
       {/* ── Toast ────────────────────────────────────────────────── */}
       {toast.show && (

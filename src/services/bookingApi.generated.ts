@@ -87,6 +87,13 @@ const injectedRtkApi = api.injectEndpoints({
         body: queryArg.bookingCreateRequest,
       }),
     }),
+    createReview: build.mutation<CreateReviewApiResponse, CreateReviewApiArg>({
+      query: (queryArg) => ({
+        url: `/api/bookings/${queryArg.id}/review`,
+        method: "POST",
+        body: queryArg.reviewCreateRequest,
+      }),
+    }),
     register: build.mutation<RegisterApiResponse, RegisterApiArg>({
       query: (queryArg) => ({
         url: `/api/auth/register`,
@@ -150,6 +157,9 @@ const injectedRtkApi = api.injectEndpoints({
           date: queryArg.date,
         },
       }),
+    }),
+    listReviews: build.query<ListReviewsApiResponse, ListReviewsApiArg>({
+      query: (queryArg) => ({ url: `/api/rooms/${queryArg.id}/reviews` }),
     }),
     getRoomOptions: build.query<
       GetRoomOptionsApiResponse,
@@ -259,6 +269,12 @@ export type CreateBookingApiResponse =
 export type CreateBookingApiArg = {
   bookingCreateRequest: BookingCreateRequest;
 };
+export type CreateReviewApiResponse = /** status 201 Created */ ApiResponse;
+export type CreateReviewApiArg = {
+  /** 預約 id */
+  id: number;
+  reviewCreateRequest: ReviewCreateRequest;
+};
 export type RegisterApiResponse =
   /** status 201 註冊成功（回應沒有 token） */ Blob;
 export type RegisterApiArg = {
@@ -304,6 +320,11 @@ export type GetSlotsApiArg = {
   id: number;
   /** 要查的日期，格式 yyyy-MM-dd。必填。 */
   date: string;
+};
+export type ListReviewsApiResponse = /** status 200 OK */ ApiResponse;
+export type ListReviewsApiArg = {
+  /** 場地 id */
+  id: number;
 };
 export type GetRoomOptionsApiResponse =
   /** status 200 查詢成功。沒有場地時回空陣列。 */ Blob;
@@ -352,6 +373,10 @@ export type RoomResponse = {
   price: PriceResponse;
   /** 建立時間，格式 `yyyy-MM-dd HH:mm:ss`（不是 ISO 8601） */
   createdAt: string;
+  /** 平均星等（1～5，四捨五入到小數 1 位）。還沒有評價時是 `0`。 */
+  averageRating: number;
+  /** 評價則數。還沒有評價時是 `0`。 */
+  reviewCount: number;
 };
 export type PaginationResponse = {
   /** 目前第幾頁，從 1 開始。 */
@@ -411,6 +436,12 @@ export type BookingCreateRequest = {
   /** 用途說明，給 admin 審核參考 */
   reason?: string;
 };
+export type ReviewCreateRequest = {
+  /** 星等 1～5 */
+  rating: number;
+  /** 評語，選填，最多 500 字 */
+  comment?: string;
+};
 export type RegisterRequest = {
   /** 登入帳號，不可重複。前後空白會自動去除。 */
   account: string;
@@ -454,6 +485,7 @@ export const {
   useSearchBookingsQuery,
   useLazySearchBookingsQuery,
   useCreateBookingMutation,
+  useCreateReviewMutation,
   useRegisterMutation,
   useLogoutMutation,
   useLoginMutation,
@@ -465,6 +497,8 @@ export const {
   useReviewBookingMutation,
   useGetSlotsQuery,
   useLazyGetSlotsQuery,
+  useListReviewsQuery,
+  useLazyListReviewsQuery,
   useGetRoomOptionsQuery,
   useLazyGetRoomOptionsQuery,
   useListMineQuery,

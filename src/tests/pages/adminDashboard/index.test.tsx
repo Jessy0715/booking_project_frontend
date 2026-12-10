@@ -8,6 +8,7 @@ import { currentMonthRange } from "@/pages/adminDashboard/utils";
 const mockRefetch = jest.fn();
 const mockUseStats = jest.fn();
 
+jest.mock("@/components/notifications/NotificationBell", () => ({ __esModule: true, default: () => null }));
 jest.mock("@/services/bookingApi.generated", () => ({
   useLogoutMutation: () => [jest.fn()],
   useGetDashboardStatsQuery: (...args: unknown[]) => mockUseStats(...args),

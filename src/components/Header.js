@@ -6,6 +6,7 @@ import { useLogoutMutation } from "@/services/bookingApi.generated";
 import { logout } from "@/features/auth/authSlice";
 import { api } from "@/services/emptyApi";
 import ThemeToggleButton from "@/components/ThemeToggleButton";
+import NotificationBell from "@/components/notifications/NotificationBell";
 
 const Header = () => {
   const navigate   = useNavigate();
@@ -105,6 +106,7 @@ const Header = () => {
         <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
           {navItems.map((item) => <NavLink key={item.path} {...item} />)}
           <div style={{ width: 1, height: 16, background: "var(--border)", margin: "0 8px" }} />
+          <NotificationBell />
           <ThemeToggleButton />
           <button className="nav-logout-btn" onClick={handleLogout}>登出</button>
         </div>
@@ -113,6 +115,7 @@ const Header = () => {
       {/* ── Mobile: 漢堡 ────────────────────────────────────── */}
       {isMobile && (
         <div ref={menuRef} style={{ position: "relative", display: "flex", gap: 8 }}>
+          <NotificationBell />
           <ThemeToggleButton />
           <button
             onClick={() => setMenuOpen((o) => !o)}

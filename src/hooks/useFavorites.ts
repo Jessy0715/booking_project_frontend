@@ -4,7 +4,7 @@ import { useSelector } from "react-redux";
 import type { RootState } from "@/store";
 import {
   useAddMutation,
-  useListMineQuery,
+  useListMine1Query,
   useRemoveMutation,
   type RoomResponse,
 } from "@/services/bookingApi.generated";
@@ -19,7 +19,7 @@ const ACTION_ERROR_MESSAGE = "收藏操作失敗，請稍後再試";
 export const useFavorites = () => {
   const navigate = useNavigate();
   const isLoggedIn = useSelector((state: RootState) => state.auth.isLoggedIn);
-  const { data, isLoading, isError, refetch } = useListMineQuery(undefined, { skip: !isLoggedIn });
+  const { data, isLoading, isError, refetch } = useListMine1Query(undefined, { skip: !isLoggedIn });
   const [addFavorite, { isLoading: isAdding }] = useAddMutation();
   const [removeFavorite, { isLoading: isRemoving }] = useRemoveMutation();
   const [actionError, setActionError] = useState<string | null>(null);

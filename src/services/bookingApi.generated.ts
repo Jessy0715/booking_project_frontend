@@ -128,6 +128,15 @@ const injectedRtkApi = api.injectEndpoints({
         body: queryArg.roomDescriptionRequest,
       }),
     }),
+    markRead: build.mutation<MarkReadApiResponse, MarkReadApiArg>({
+      query: (queryArg) => ({
+        url: `/api/notifications/${queryArg.id}/read`,
+        method: "PATCH",
+      }),
+    }),
+    markAllRead: build.mutation<MarkAllReadApiResponse, MarkAllReadApiArg>({
+      query: () => ({ url: `/api/notifications/read-all`, method: "PATCH" }),
+    }),
     getBooking: build.query<GetBookingApiResponse, GetBookingApiArg>({
       query: (queryArg) => ({ url: `/api/bookings/${queryArg.id}` }),
     }),
@@ -168,6 +177,9 @@ const injectedRtkApi = api.injectEndpoints({
       query: () => ({ url: `/api/rooms/options` }),
     }),
     listMine: build.query<ListMineApiResponse, ListMineApiArg>({
+      query: () => ({ url: `/api/notifications` }),
+    }),
+    listMine1: build.query<ListMine1ApiResponse, ListMine1ApiArg>({
       query: () => ({ url: `/api/favorites` }),
     }),
     downloadCalendar: build.query<
@@ -296,6 +308,13 @@ export type GenerateRoomDescriptionApiResponse =
 export type GenerateRoomDescriptionApiArg = {
   roomDescriptionRequest: RoomDescriptionRequest;
 };
+export type MarkReadApiResponse = /** status 200 OK */ ApiResponse;
+export type MarkReadApiArg = {
+  /** 通知 id */
+  id: number;
+};
+export type MarkAllReadApiResponse = /** status 200 OK */ ApiResponse;
+export type MarkAllReadApiArg = void;
 export type GetBookingApiResponse = /** status 200 查詢成功 */ ApiResponse;
 export type GetBookingApiArg = {
   /** 預約 id */
@@ -331,6 +350,8 @@ export type GetRoomOptionsApiResponse =
 export type GetRoomOptionsApiArg = void;
 export type ListMineApiResponse = /** status 200 OK */ ApiResponse;
 export type ListMineApiArg = void;
+export type ListMine1ApiResponse = /** status 200 OK */ ApiResponse;
+export type ListMine1ApiArg = void;
 export type DownloadCalendarApiResponse = /** status 200 iCalendar 檔案 */ Blob;
 export type DownloadCalendarApiArg = {
   /** 預約 id */
@@ -491,6 +512,8 @@ export const {
   useLoginMutation,
   useRecommendMutation,
   useGenerateRoomDescriptionMutation,
+  useMarkReadMutation,
+  useMarkAllReadMutation,
   useGetBookingQuery,
   useLazyGetBookingQuery,
   useCancelBookingMutation,
@@ -503,6 +526,8 @@ export const {
   useLazyGetRoomOptionsQuery,
   useListMineQuery,
   useLazyListMineQuery,
+  useListMine1Query,
+  useLazyListMine1Query,
   useDownloadCalendarQuery,
   useLazyDownloadCalendarQuery,
   useGetDashboardStatsQuery,

@@ -10,6 +10,7 @@ const mockBookings: Array<Record<string, unknown>> = [
 
 const mockCancel = jest.fn();
 
+jest.mock("@/components/notifications/NotificationBell", () => ({ __esModule: true, default: () => null }));
 jest.mock("@/services/bookingApi.generated", () => ({
   useLogoutMutation: () => [jest.fn()],
   useCancelBookingMutation: () => [mockCancel, { isLoading: false }],

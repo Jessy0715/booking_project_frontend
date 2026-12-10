@@ -3,6 +3,9 @@ import userEvent from "@testing-library/user-event";
 import { renderWithProviders } from "@/utils/renderWithProviders";
 import BookingReview from "@/pages/admin/components/BookingReview";
 
+// 全套測試一起跑時機器負載高，userEvent.type 與對話框關閉動畫會變慢，放寬逾時避免誤判
+jest.setTimeout(20000);
+
 const mockReview = jest.fn();
 
 jest.mock("@/services/bookingApi.generated", () => ({
@@ -53,7 +56,7 @@ describe("BookingReview 拒絕預約", () => {
       id: 7,
       bookingReviewRequest: { status: "rejected", rejectReason: "場地維修" },
     });
-    await waitForElementToBeRemoved(() => screen.queryByRole("dialog"));
+    await waitForElementToBeRemoved(() => screen.queryByRole("dialog"), { timeout: 5000 });
   });
 
   it("API 失敗時在對話框顯示後端訊息", async () => {

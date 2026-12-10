@@ -12,7 +12,7 @@ jest.mock("react-redux", () => ({
 }));
 jest.mock("@/services/favoriteTags", () => ({}));
 jest.mock("@/services/bookingApi.generated", () => ({
-  useListMineQuery: () => ({
+  useListMine1Query: () => ({
     data: { data: [{ id: 1 }, { id: 2 }] },
     isLoading: false,
     isError: false,

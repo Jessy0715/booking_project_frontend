@@ -119,6 +119,7 @@ const RoomReserve = () => {
           date:     values.date.format("YYYY-MM-DD"),
           timeSlot: values.timeSlot,
           reason:   values.reason || undefined,
+          couponCode: values.couponCode || undefined,
         },
       }).unwrap();
       refetchSlots();
@@ -129,6 +130,10 @@ const RoomReserve = () => {
         timeSlotLabel: TIME_SLOT_OPTIONS.find(o => o.value === values.timeSlot)?.label ?? values.timeSlot,
         userName: values.userName,
         reason: values.reason || undefined,
+        couponCode: createdBooking.couponCode ?? undefined,
+        originalPrice: createdBooking.originalPrice ?? undefined,
+        discountAmount: createdBooking.discountAmount ?? undefined,
+        finalPrice: createdBooking.finalPrice ?? undefined,
       });
       setIsModalOpen(false);
       form.resetFields();
@@ -341,6 +346,15 @@ const RoomReserve = () => {
 
             <Form.Item label="租借事由" name="reason">
               <Input placeholder="請輸入租借事由（選填）" allowClear />
+            </Form.Item>
+
+            <Form.Item
+              label="優惠碼"
+              name="couponCode"
+              normalize={(v) => (v ?? "").trim()}
+              rules={[{ pattern: /^[A-Za-z0-9_-]{3,32}$/, message: "優惠碼為 3–32 個英數字、_ 或 -" }]}
+            >
+              <Input placeholder="有優惠碼請在此輸入（選填）" allowClear maxLength={32} />
             </Form.Item>
           </Form>
         </Modal>

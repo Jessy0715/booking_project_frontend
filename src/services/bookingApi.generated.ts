@@ -128,6 +128,16 @@ const injectedRtkApi = api.injectEndpoints({
         body: queryArg.roomDescriptionRequest,
       }),
     }),
+    list: build.query<ListApiResponse, ListApiArg>({
+      query: () => ({ url: `/api/admin/coupons` }),
+    }),
+    create: build.mutation<CreateApiResponse, CreateApiArg>({
+      query: (queryArg) => ({
+        url: `/api/admin/coupons`,
+        method: "POST",
+        body: queryArg.couponCreateRequest,
+      }),
+    }),
     markRead: build.mutation<MarkReadApiResponse, MarkReadApiArg>({
       query: (queryArg) => ({
         url: `/api/notifications/${queryArg.id}/read`,
@@ -308,6 +318,12 @@ export type GenerateRoomDescriptionApiResponse =
 export type GenerateRoomDescriptionApiArg = {
   roomDescriptionRequest: RoomDescriptionRequest;
 };
+export type ListApiResponse = /** status 200 OK */ ApiResponse;
+export type ListApiArg = void;
+export type CreateApiResponse = /** status 201 Created */ ApiResponse;
+export type CreateApiArg = {
+  couponCreateRequest: CouponCreateRequest;
+};
 export type MarkReadApiResponse = /** status 200 OK */ ApiResponse;
 export type MarkReadApiArg = {
   /** 通知 id */
@@ -456,6 +472,8 @@ export type BookingCreateRequest = {
   timeSlot: "morning" | "afternoon" | "night";
   /** 用途說明，給 admin 審核參考 */
   reason?: string;
+  /** 優惠碼（選填，不分大小寫）。驗證失敗整筆預約不會建立。 */
+  couponCode?: string;
 };
 export type ReviewCreateRequest = {
   /** 星等 1～5 */
@@ -485,6 +503,18 @@ export type RoomDescriptionRequest = {
   /** 照片網址。必須是 `POST /api/uploads/images` 回傳的網址，後端要讀取圖片內容交給 AI。 */
   roomImg: string;
 };
+export type CouponCreateRequest = {
+  /** 優惠碼 */
+  code: string;
+  /** 折扣方式：percent = 折抵百分比，fixed = 折抵固定金額 */
+  type: "percent" | "fixed";
+  /** percent 時為 1–100；fixed 時為折抵金額（元） */
+  value: number;
+  /** 全站可被使用的總次數 */
+  maxUses: number;
+  /** 到期時間（UTC），格式 `yyyy-MM-dd HH:mm:ss`，必須晚於現在 */
+  expiresAt: string;
+};
 export type BookingReviewRequest = {
   /** 審核結果。`approved` 繼續佔用時段，`rejected` 釋出時段。送 `pending` 或其他值回 400。 */
   status: "approved" | "rejected";
@@ -512,6 +542,9 @@ export const {
   useLoginMutation,
   useRecommendMutation,
   useGenerateRoomDescriptionMutation,
+  useListQuery,
+  useLazyListQuery,
+  useCreateMutation,
   useMarkReadMutation,
   useMarkAllReadMutation,
   useGetBookingQuery,

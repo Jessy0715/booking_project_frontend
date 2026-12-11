@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { formatPrice } from "@/utils/priceEstimate";
 
 export type BookingSummary = {
   bookingId: number;
@@ -7,6 +8,10 @@ export type BookingSummary = {
   timeSlotLabel: string;
   userName: string;
   reason?: string;
+  couponCode?: string;
+  originalPrice?: number;
+  discountAmount?: number;
+  finalPrice?: number;
 };
 
 type Props = {
@@ -32,8 +37,14 @@ const BookingSuccess = ({ summary, onBookAgain }: Props) => {
     ["時段", summary.timeSlotLabel],
     ["預約人", summary.userName],
     ["租借事由", summary.reason || "—"],
-    ["狀態", "審核中"],
   ];
+  if (summary.couponCode) rows.push(["優惠碼", summary.couponCode]);
+  if (summary.originalPrice !== undefined) rows.push(["原價", formatPrice(summary.originalPrice)]);
+  if (summary.couponCode && summary.discountAmount !== undefined) {
+    rows.push(["折扣", `- ${formatPrice(summary.discountAmount)}`]);
+  }
+  if (summary.finalPrice !== undefined) rows.push(["實付金額", formatPrice(summary.finalPrice)]);
+  rows.push(["狀態", "審核中"]);
 
   return (
     <section

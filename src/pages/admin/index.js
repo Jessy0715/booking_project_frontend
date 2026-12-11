@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 import RoomManager from "./components/RoomManager";
 import BookingReview from "./components/BookingReview";
+import CouponManager from "./components/CouponManager";
 
 const Admin = () => {
   const { isMobile } = useBreakpoint();
@@ -52,7 +53,7 @@ const Admin = () => {
           width: "fit-content", boxShadow: "var(--shadow-sm)",
           border: "1px solid var(--border-light)",
         }}>
-          {["場地管理", "預約審核"].map((label, i) => (
+          {["場地管理", "預約審核", "優惠碼"].map((label, i) => (
             <button
               key={i}
               onClick={() => setActiveTab(i)}
@@ -78,6 +79,9 @@ const Admin = () => {
 
         {/* ════════════ Tab 1：預約審核 ════════════ */}
         {activeTab === 1 && <BookingReview roomKeyword={roomKeyword} />}
+
+        {/* ════════════ Tab 2：優惠碼 ════════════ */}
+        {activeTab === 2 && <CouponManager />}
       </div>
     </>
   );

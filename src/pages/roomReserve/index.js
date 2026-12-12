@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { useSlotStream } from "./useSlotStream";
 import Header from "@/components/Header";
 import RentCalendar from "@/components/rentCalendar";
 import { IconButton } from "@mui/material";
@@ -74,6 +75,16 @@ const RoomReserve = () => {
     { skip: !selectedRoomId || !selectedDate },
   );
   const slotStatus = slotsData?.data ?? {};
+
+  // ── 即時時段推播：收到事件就重抓 slots；使用者選的時段被訂走則清掉並提示 ──
+  const handleSlotChanged = (event) => {
+    refetchSlots();
+    if (event.status === "booked" && form.getFieldValue("timeSlot") === event.timeSlot) {
+      form.setFieldValue("timeSlot", undefined);
+      showNotif("此時段剛被預訂，請改選其他時段", "error");
+    }
+  };
+  useSlotStream(selectedRoomId, selectedDate, handleSlotChanged);
 
   // ── 場地價格（即時試算用） ──────────────────────────────────
   const watchedTimeSlot = Form.useWatch("timeSlot", form);

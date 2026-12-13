@@ -9,6 +9,7 @@ import FavoriteButton from "@/components/FavoriteButton";
 import RatingSummary from "@/components/RatingSummary";
 import RoomReviews from "./RoomReviews";
 import RoomGallery from "./RoomGallery";
+import { getRoomImages } from "../utils";
 
 const PAGE_SIZE = 5;
 
@@ -286,7 +287,7 @@ const Room = () => {
 
       {/* ── 卡片列表 ──────────────────────────────────────────── */}
       {pagedRooms.map((room, idx) => {
-        const { id, roomImg, title, desc, price, floor, area, capacity, facilities, averageRating, reviewCount } = room;
+        const { id, title,desc, price, floor, area, capacity, facilities, averageRating, reviewCount } = room;
         return (
           <div
             key={id}
@@ -306,9 +307,9 @@ const Room = () => {
             onMouseEnter={(e) => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.boxShadow = "var(--shadow-md)"; }}
             onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--border-light)"; e.currentTarget.style.boxShadow = "none"; }}
           >
-            {/* 相簿：後端目前每個場地一張圖，包成陣列交給相簿元件 */}
+            {/* 相簿：封面加上其他照片 */}
             <RoomGallery
-              images={roomImg ? [roomImg] : []}
+              images={getRoomImages(room)}
               title={title}
               width={isMobile ? "100%" : 200}
               height={isMobile ? 180 : 148}

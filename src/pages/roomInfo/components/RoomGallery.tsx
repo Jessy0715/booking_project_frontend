@@ -9,9 +9,7 @@ type Props = {
 };
 
 /**
- * 場地卡片的相簿：多張圖時可左右滑動（CSS scroll-snap，手機原生手勢），點圖開燈箱。
- * 目前後端每個場地只有一張圖，元件吃陣列，之後有多張圖可直接輪播。
- */
+ * 場地卡片的相簿：多張圖時可左右滑動（CSS scroll-snap，手機原生手勢），點圖開燈箱。 */
 const RoomGallery = ({ images, title, width, height }: Props) => {
   const trackRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);

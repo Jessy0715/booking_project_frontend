@@ -169,6 +169,11 @@ const injectedRtkApi = api.injectEndpoints({
         body: queryArg.bookingReviewRequest,
       }),
     }),
+    stream: build.query<StreamApiResponse, StreamApiArg>({
+      query: (queryArg) => ({
+        url: `/api/rooms/${queryArg.roomId}/slots/stream`,
+      }),
+    }),
     getSlots: build.query<GetSlotsApiResponse, GetSlotsApiArg>({
       query: (queryArg) => ({
         url: `/api/rooms/${queryArg.id}/slots`,
@@ -349,6 +354,10 @@ export type ReviewBookingApiArg = {
   id: number;
   bookingReviewRequest: BookingReviewRequest;
 };
+export type StreamApiResponse = unknown;
+export type StreamApiArg = {
+  roomId: number;
+};
 export type GetSlotsApiResponse = /** status 200 查詢成功 */ ApiResponse;
 export type GetSlotsApiArg = {
   /** 場地 id */
@@ -414,6 +423,8 @@ export type RoomResponse = {
   averageRating: number;
   /** 評價則數。還沒有評價時是 `0`。 */
   reviewCount: number;
+  /** 封面（`roomImg`）以外的照片網址，依顯示順序。沒有時是空陣列。 */
+  extraImages: string[];
 };
 export type PaginationResponse = {
   /** 目前第幾頁，從 1 開始。 */
@@ -460,6 +471,8 @@ export type RoomCreateRequest = {
   facilities?: string[];
   /** 三個時段的價格，送數字。整個物件可省略。 */
   price?: PriceRequest;
+  /** 封面以外的照片網址，依顯示順序，整份取代。省略時 PUT 保留原有照片，送 `[]` 清空。 */
+  extraImages?: string[];
 };
 export type BookingCreateRequest = {
   /** 要預約哪一間棚 */
@@ -551,6 +564,8 @@ export const {
   useLazyGetBookingQuery,
   useCancelBookingMutation,
   useReviewBookingMutation,
+  useStreamQuery,
+  useLazyStreamQuery,
   useGetSlotsQuery,
   useLazyGetSlotsQuery,
   useListReviewsQuery,

@@ -2,7 +2,9 @@ import {
   TextField, Grid,
   Dialog, DialogActions, DialogContent, DialogContentText, DialogTitle,
 } from "@mui/material";
-import { Upload, Spin } from "antd";
+import { Upload, Spin, message } from "antd";
+import RoomExtraPhotos from "./RoomExtraPhotos";
+import { ACCEPTED_IMAGE_TYPES, getImageFileError } from "./imageFile";
 
 const fieldSx = {
   "& .MuiOutlinedInput-root": {
@@ -21,10 +23,22 @@ const RoomFormDialog = ({
   open, onClose, editingId,
   formValues, setFormValues, onFormChange,
   pendingFile, setPendingFile, saving, aiLoading,
+  uploadingCount, onAddPhotos,
   customFacility, setCustomFacility,
   onSave, onGenerate,
 }) => {
-  const addCustomFacility = () => {
+  const isUploading = uploadingCount > 0;
+  // AI 生成期間可能正在上傳封面，也一併擋下送出
+  const isSaveDisabled = saving || aiLoading || isUploading;
+
+  const handleCoverBeforeUpload = (file) => {
+    const error = getImageFileError(file);
+    if (!error) return true;
+    message.error(error);
+    return Upload.LIST_IGNORE;
+  };
+
+  const addCustomFacility =() => {
     const v = customFacility.trim();
     if (v && !formValues.facilities.includes(v)) {
       setFormValues((prev) => ({ ...prev, facilities: [...prev.facilities, v] }));
@@ -48,10 +62,11 @@ const RoomFormDialog = ({
           <div style={{ display: "flex", flexDirection: "column", gap: 14, paddingTop: 8 }}>
             {/* 場地圖片上傳 */}
             <div>
-              <div style={{ fontSize: 12, color: "var(--text-secondary)", marginBottom: 6 }}>場地圖片</div>
+              <div style={{ fontSize: 12, color: "var(--text-secondary)", marginBottom: 6 }}>封面圖片</div>
               <div style={{ position: "relative" }}>
                 <Upload
-                  accept="image/*"
+                  accept={ACCEPTED_IMAGE_TYPES.join(",")}
+                  beforeUpload={handleCoverBeforeUpload}
                   showUploadList={false}
                   rootClassName="room-img-upload"
                   customRequest={({ file, onSuccess }) => {
@@ -94,7 +109,7 @@ const RoomFormDialog = ({
                       >
                         <span style={{ fontSize: 22, opacity: 0.4 }}>↑</span>
                         <span style={{ fontSize: 12, color: "var(--text-muted)" }}>點擊或拖曳上傳圖片</span>
-                        <span style={{ fontSize: 11, color: "var(--text-muted)", opacity: 0.7 }}>JPG、PNG、WebP</span>
+                        <span style={{ fontSize: 11, color: "var(--text-muted)", opacity: 0.7 }}>JPG、PNG、WebP，5MB 以內</span>
                       </div>
                     )}
                   </Spin>
@@ -123,6 +138,12 @@ const RoomFormDialog = ({
                 )}
               </div>
             </div>
+            <RoomExtraPhotos
+              urls={formValues.extraImages}
+              uploadingCount={uploadingCount}
+              onAddFiles={onAddPhotos}
+              onRemove={(url) => setFormValues((prev) => ({ ...prev, extraImages: prev.extraImages.filter((x) => x !== url) }))}
+            />
             <TextField size="small" label="場地名稱 *" name="title"
               value={formValues.title} onChange={onFormChange} fullWidth sx={fieldSx} />
             {/* 場地說明 + AI 按鈕 */}
@@ -256,12 +277,12 @@ const RoomFormDialog = ({
         </button>
         <button
           onClick={onSave}
-          disabled={saving}
-          style={{ padding: "8px 20px", background: "var(--accent)", border: "none", borderRadius: 7, fontSize: 13, fontWeight: 500, color: "white", cursor: saving ? "not-allowed" : "pointer", fontFamily: "var(--font-sans)", transition: "background 0.15s", opacity: saving ? 0.7 : 1 }}
-          onMouseEnter={(e) => { if (!saving) e.currentTarget.style.background = "var(--accent-hover)"; }}
+          disabled={isSaveDisabled}
+          style={{ padding: "8px 20px", background: "var(--accent)", border: "none", borderRadius: 7, fontSize: 13, fontWeight: 500, color: "white", cursor: isSaveDisabled ? "not-allowed" : "pointer", fontFamily: "var(--font-sans)", transition: "background 0.15s", opacity: isSaveDisabled ? 0.7 : 1 }}
+          onMouseEnter={(e) => { if (!isSaveDisabled) e.currentTarget.style.background = "var(--accent-hover)"; }}
           onMouseLeave={(e) => { e.currentTarget.style.background = "var(--accent)"; }}
         >
-          {saving ? "儲存中…" : "儲存"}
+          {saving ? "儲存中…" : isUploading ? "照片上傳中…" : "儲存"}
         </button>
       </DialogActions>
     </Dialog>

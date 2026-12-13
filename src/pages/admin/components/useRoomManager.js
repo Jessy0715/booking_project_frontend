@@ -9,8 +9,9 @@ import {
   useUploadImageMutation,
   useGenerateRoomDescriptionMutation,
 } from "@/services/bookingApi.generated";
+import { useExtraPhotoUpload } from "./useExtraPhotoUpload";
 
-export const EMPTY_FORM = { roomImg: "", title: "", desc: "", facilities: [], price: { morning: "", afternoon: "", night: "" } };
+export const EMPTY_FORM = { roomImg: "", extraImages: [], title: "", desc: "", facilities: [], price: { morning: "", afternoon: "", night: "" } };
 
 const showMsg = (text, severity = "success") => {
   if (severity === "error") antdMsg.error(text);
@@ -43,7 +44,11 @@ export const useRoomManager = ({ roomKeyword, onKeywordChange }) => {
   const [uploadImageApi]         = useUploadImageMutation();
   const [generateDescriptionApi] = useGenerateRoomDescriptionMutation();
 
-  const submitSearch = () => { onKeywordChange(filter); setRoomPage(0); };
+  const extraPhotos = useExtraPhotoUpload(formValues.extraImages.length, (url) =>
+    setFormValues((prev) => ({ ...prev, extraImages: [...prev.extraImages, url] })));
+  const isUploading = extraPhotos.uploadingCount > 0;
+
+  const submitSearch =() => { onKeywordChange(filter); setRoomPage(0); };
   const handleFilterChange = (value) => {
     setFilter(value);
     if (!value) { onKeywordChange(""); setRoomPage(0); }
@@ -51,14 +56,16 @@ export const useRoomManager = ({ roomKeyword, onKeywordChange }) => {
   const handleClearSearch = () => { setFilter(""); onKeywordChange(""); setRoomPage(0); };
 
   const handleOpenAdd = () => {
-    setEditingId(null); setFormValues(EMPTY_FORM); setPendingFile(null); setCustomFacility(""); setIsModalOpen(true);
+    setEditingId(null); setFormValues(EMPTY_FORM); setPendingFile(null); setCustomFacility(""); extraPhotos.resetUploads(); setIsModalOpen(true);
   };
   const handleOpenEdit = (room) => {
     setEditingId(room.id);
     setPendingFile(null);
     setCustomFacility("");
+    extraPhotos.resetUploads();
     setFormValues({
       roomImg:    room.roomImg    ?? "",
+      extraImages: room.extraImages ?? [],
       title:      room.title     ?? "",
       desc:       room.desc      ?? "",
       facilities: room.facilities ?? [],
@@ -119,6 +126,7 @@ export const useRoomManager = ({ roomKeyword, onKeywordChange }) => {
   };
 
   const handleSave = async () => {
+    if (isUploading) return;
     if (!formValues.title.trim()) { showMsg("場地名稱為必填", "warning"); return; }
     setSaving(true);
     try {
@@ -132,7 +140,8 @@ export const useRoomManager = ({ roomKeyword, onKeywordChange }) => {
       const roomCreateRequest = {
         title:      formValues.title,
         roomImg,
-        desc:       formValues.desc       || undefined,
+        extraImages: formValues.extraImages,
+        desc:       formValues.desc      || undefined,
         facilities: formValues.facilities.length > 0 ? formValues.facilities : undefined,
         price: {
           morning:   Number(formValues.price.morning)   || undefined,
@@ -195,6 +204,7 @@ export const useRoomManager = ({ roomKeyword, onKeywordChange }) => {
       open: isModalOpen, onClose: handleCloseModal, editingId,
       formValues, setFormValues, onFormChange: handleFormChange,
       pendingFile, setPendingFile, saving, aiLoading,
+      uploadingCount: extraPhotos.uploadingCount, onAddPhotos: extraPhotos.addFiles,
       customFacility, setCustomFacility,
       onSave: handleSave, onGenerate: handleGenerateDescription,
     },

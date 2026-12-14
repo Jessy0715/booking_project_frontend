@@ -13,6 +13,7 @@ import { useBreakpoint } from "@/hooks/useBreakpoint";
 import { useSelector } from "react-redux";
 import BookingSuccess from "./components/BookingSuccess";
 import PriceEstimate from "./components/PriceEstimate";
+import { FEATURES } from "@/config/features";
 import { useGetRoomQuery, useGetRoomOptionsQuery, useGetSlotsQuery, useCreateBookingMutation } from "@/services/bookingApi.generated";
 
 const TIME_SLOT_OPTIONS = [
@@ -359,6 +360,7 @@ const RoomReserve = () => {
               <Input placeholder="請輸入租借事由（選填）" allowClear />
             </Form.Item>
 
+            {FEATURES.coupon && (
             <Form.Item
               label="優惠碼"
               name="couponCode"
@@ -367,6 +369,7 @@ const RoomReserve = () => {
             >
               <Input placeholder="有優惠碼請在此輸入（選填）" allowClear maxLength={32} />
             </Form.Item>
+            )}
           </Form>
         </Modal>
       </ConfigProvider>

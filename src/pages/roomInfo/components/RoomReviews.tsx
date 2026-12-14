@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { Dialog, DialogContent, DialogTitle, IconButton, Tooltip } from "@mui/material";
+import { Dialog, DialogContent, DialogTitle, IconButton } from "@mui/material";
+import { CommentOutlined } from "@ant-design/icons";
 import { useListReviewsQuery } from "@/services/bookingApi.generated";
 import "@/services/reviewTags";
 import type { ReviewResponse } from "@/types/review.types";
@@ -99,30 +100,23 @@ const ReviewList = ({ roomId }: { roomId: number }) => {
 
 type Props = { roomId: number; title: string };
 
-/** 場地卡片的評價按鈕（信件線條 icon），點開以跳窗顯示評價列表，可依最新／最高／最低排序 */
+/** 場地卡片的評價按鈕（antd CommentOutlined 線條 icon），點開以跳窗顯示評價列表，可依最新／最高／最低排序 */
 const RoomReviews = ({ roomId, title }: Props) => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
     <>
-      <Tooltip title="查看評價" arrow>
-        <IconButton
-          aria-label={`查看 ${title} 的評價`}
-          aria-haspopup="dialog"
-          onClick={() => setIsOpen(true)}
-          sx={{
-            flexShrink: 0, width: 36, height: 36,
-            border: "1px solid var(--border)", background: "var(--surface)",
-            color: "var(--text-muted)",
-            "&:hover": { color: "var(--accent)", borderColor: "var(--accent)", background: "var(--surface)" },
-          }}
-        >
-          <svg aria-hidden width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="3" y="5" width="18" height="14" rx="2" />
-            <path d="m3 7 9 6 9-6" />
-          </svg>
-        </IconButton>
-      </Tooltip>
+      {/* 提示用原生 title，與深色模式切換按鈕一致 */}
+      <button
+        type="button"
+        className="room-reviews-btn"
+        title="查看評價"
+        aria-label={`查看 ${title} 的評價`}
+        aria-haspopup="dialog"
+        onClick={() => setIsOpen(true)}
+      >
+        <CommentOutlined aria-hidden style={{ fontSize: 17 }} />
+      </button>
       <Dialog
         open={isOpen}
         onClose={() => setIsOpen(false)}

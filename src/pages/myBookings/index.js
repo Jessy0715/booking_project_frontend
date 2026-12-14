@@ -275,9 +275,15 @@ const MyBookings = () => {
                       <button
                         type="button"
                         onClick={() => setReviewingBooking(b)}
-                        style={{ padding: "5px 12px", background: "transparent", border: "1px solid var(--accent)", borderRadius: 6, fontSize: 11, color: "var(--accent)", cursor: "pointer", fontFamily: "var(--font-sans)" }}
+                        disabled={b.reviewed}
+                        style={{
+                          padding: "5px 12px", background: "transparent", borderRadius: 6, fontSize: 11, fontFamily: "var(--font-sans)",
+                          border: `1px solid ${b.reviewed ? "var(--border)" : "var(--accent)"}`,
+                          color: b.reviewed ? "var(--text-muted)" : "var(--accent)",
+                          cursor: b.reviewed ? "not-allowed" : "pointer",
+                        }}
                       >
-                        評價
+                        {b.reviewed ? "已評價" : "評價"}
                       </button>
                     )}
                     {b.status === "pending" && (

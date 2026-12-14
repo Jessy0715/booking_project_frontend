@@ -140,6 +140,27 @@ body {
   color: var(--accent);
 }
 
+/* ── 場地卡片「查看評價」按鈕（外觀同收藏愛心）── */
+.room-reviews-btn {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  color: var(--text-muted);
+  background: var(--surface);
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.room-reviews-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 /* ── 場地卡片預約按鈕 ─────────────────────── */
 .room-book-btn {
   background: var(--accent);

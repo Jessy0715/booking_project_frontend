@@ -84,6 +84,26 @@ describe("MyBookings 加入行事曆", () => {
   });
 });
 
+describe("MyBookings 評價按鈕", () => {
+  afterEach(() => {
+    mockBookings.splice(2);
+  });
+
+  it("已評價的預約按鈕停用並顯示「已評價」，未評價的可以按", () => {
+    mockBookings.push(
+      { id: 5, roomTitle: "評過棚", date: "2026-01-01", timeSlot: "morning", status: "approved", reason: "", reviewed: true },
+      { id: 6, roomTitle: "沒評棚", date: "2026-01-02", timeSlot: "morning", status: "approved", reason: "", reviewed: false },
+    );
+    renderWithProviders(<MyBookings />, { route: "/myBookings" });
+
+    expect(screen.getByRole("button", { name: "已評價" })).toBeDisabled();
+    // 未評價的（含預設資料中已過期的已核准預約）都可以按
+    const enabled = screen.getAllByRole("button", { name: "評價" });
+    expect(enabled.length).toBeGreaterThan(0);
+    enabled.forEach((button) => expect(button).toBeEnabled());
+  });
+});
+
 describe("MyBookings 狀態篩選", () => {
   it("預設顯示全部，點選狀態後只顯示該狀態，無資料時顯示空狀態，可回到全部", async () => {
     const user = userEvent;

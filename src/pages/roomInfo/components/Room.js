@@ -6,7 +6,6 @@ import { useSearchRoomsQuery } from "@/services/bookingApi.generated";
 import { normalizeFacility, parseMinCapacity } from "@/utils/roomFilters";
 import { useFavorites } from "@/hooks/useFavorites";
 import FavoriteButton from "@/components/FavoriteButton";
-import RatingSummary from "@/components/RatingSummary";
 import RoomReviews from "./RoomReviews";
 import RoomGallery from "./RoomGallery";
 import { getRoomImages } from "../utils";
@@ -287,7 +286,7 @@ const Room = () => {
 
       {/* ── 卡片列表 ──────────────────────────────────────────── */}
       {pagedRooms.map((room, idx) => {
-        const { id, title,desc, price, floor, area, capacity, facilities, averageRating, reviewCount } = room;
+        const { id, title,desc, price, floor, area, capacity, facilities } = room;
         return (
           <div
             key={id}
@@ -351,11 +350,6 @@ const Room = () => {
               <p style={{ fontSize: 12.5, color: "var(--text-secondary)", lineHeight: 1.6, marginLeft: 14 }}>
                 {desc}
               </p>
-
-              {/* 評價 */}
-              <div style={{ marginLeft: 14 }}>
-                <RatingSummary averageRating={averageRating} reviewCount={reviewCount} />
-              </div>
 
               {/* 規格列 */}
               <div style={{ display: "flex", gap: 16, marginLeft: 14, flexWrap: "wrap" }}>

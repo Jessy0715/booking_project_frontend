@@ -4,6 +4,7 @@ import AiRecommend from "@/pages/aiRecommend/index";
 import { validateRequirement } from "@/pages/aiRecommend/useRoomRecommend";
 
 const mockSubmit = jest.fn();
+const mockReset = jest.fn();
 let mockState: Record<string, unknown>;
 
 jest.mock("@/components/Header", () => () => <header />);
@@ -15,10 +16,30 @@ jest.mock("@/pages/aiRecommend/useRoomRecommend", () => ({
 const baseState = {
   requirement: "6 人外拍", setRequirement: jest.fn(), recommendations: null,
   errorMessage: null, isLoading: false, submit: mockSubmit,
+  reset: mockReset, canReset: true,
 };
 
 describe("AI 場地推薦頁", () => {
-  beforeEach(() => { mockSubmit.mockClear(); });
+  beforeEach(() => { mockSubmit.mockClear(); mockReset.mockClear(); });
+
+  it("按重置呼叫 reset", () => {
+    mockState = baseState;
+    renderWithProviders(<AiRecommend />);
+
+    fireEvent.click(screen.getByRole("button", { name: "重置" }));
+    expect(mockReset).toHaveBeenCalled();
+  });
+
+  it("沒有可重置的內容或推薦中時，重置按鈕停用", () => {
+    mockState = { ...baseState, canReset: false };
+    const { unmount } = renderWithProviders(<AiRecommend />);
+    expect(screen.getByRole("button", { name: "重置" })).toBeDisabled();
+    unmount();
+
+    mockState = { ...baseState, isLoading: true };
+    renderWithProviders(<AiRecommend />);
+    expect(screen.getByRole("button", { name: "重置" })).toBeDisabled();
+  });
 
   it("送出表單呼叫 submit", () => {
     mockState = baseState;

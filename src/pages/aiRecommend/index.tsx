@@ -5,12 +5,12 @@ import { MAX_REQUIREMENT_LENGTH, useRoomRecommend } from "./useRoomRecommend";
 
 const AiRecommend = () => {
   const navigate = useNavigate();
-  const { requirement, setRequirement, recommendations, errorMessage, isLoading, submit } = useRoomRecommend();
+  const { requirement, setRequirement, recommendations, errorMessage, isLoading, submit, reset, canReset } = useRoomRecommend();
 
   return (
-    <>
+    <div style={{ background: "var(--bg)", minHeight: "100vh" }}>
       <Header />
-      <main style={{ background: "var(--bg)", minHeight: "80vh" }}>
+      <main>
         <div style={{ maxWidth: 880, margin: "0 auto", padding: "32px 16px 64px" }}>
           <h1 style={{
             fontFamily: "var(--font-serif)", fontSize: 17, fontWeight: 500,
@@ -34,7 +34,7 @@ const AiRecommend = () => {
               helperText={`${requirement.length} / ${MAX_REQUIREMENT_LENGTH}`}
               fullWidth
             />
-            <div>
+            <div style={{ display: "flex", gap: 8 }}>
               <Button
                 type="submit"
                 variant="contained"
@@ -42,6 +42,9 @@ const AiRecommend = () => {
                 startIcon={isLoading ? <CircularProgress size={16} color="inherit" aria-hidden /> : undefined}
               >
                 {isLoading ? "推薦中…" : "推薦場地"}
+              </Button>
+              <Button type="button" variant="outlined" onClick={reset} disabled={isLoading || !canReset}>
+                重置
               </Button>
             </div>
           </form>
@@ -88,7 +91,7 @@ const AiRecommend = () => {
           )}
         </div>
       </main>
-    </>
+    </div>
   );
 };
 

@@ -39,5 +39,14 @@ export const useRoomRecommend = () => {
     }
   }, [recommend, requirement]);
 
-  return { requirement, setRequirement, recommendations, errorMessage, isLoading, submit };
+  /** 回到初始狀態：清空需求、結果與錯誤訊息 */
+  const reset = useCallback(() => {
+    setRequirement("");
+    setRecommendations(null);
+    setErrorMessage(null);
+  }, []);
+
+  const canReset = requirement !== "" || recommendations !== null || errorMessage !== null;
+
+  return { requirement, setRequirement, recommendations, errorMessage, isLoading, submit, reset, canReset };
 };

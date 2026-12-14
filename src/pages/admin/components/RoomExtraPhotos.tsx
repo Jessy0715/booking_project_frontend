@@ -36,7 +36,7 @@ const RoomExtraPhotos = ({ urls, uploadingCount, onAddFiles, onRemove }: Props) 
   };
 
   return (
-    <div>
+    <div style={{ marginBottom: 12 }}>
       <div style={{ fontSize: 12, color: "var(--text-secondary)", marginBottom: 6 }}>
         其他照片（{urls.length}/{MAX_EXTRA_PHOTOS}）
       </div>

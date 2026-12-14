@@ -331,6 +331,7 @@ const Room = () => {
                   </span>
                 </div>
                 <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
+                  <RoomReviews roomId={id} title={title} />
                   <FavoriteButton
                     title={title}
                     isFavorite={favoriteIds.has(id)}
@@ -406,8 +407,6 @@ const Room = () => {
                   </div>
                 ))}
               </div>
-
-              <RoomReviews roomId={id} />
 
             </div>
           </div>

@@ -9,9 +9,9 @@ const Favorites = () => {
   const { rooms, isLoading, isError, refetch, isPending, actionError, toggleFavorite } = useFavorites();
 
   return (
-    <>
+    <div style={{ background: "var(--bg)", minHeight: "100vh" }}>
       <Header />
-      <main style={{ background: "var(--bg)", minHeight: "80vh" }}>
+      <main>
         <div style={{ maxWidth: 880, margin: "0 auto", padding: "32px 16px 64px" }}>
           <h1 style={{
             fontFamily: "var(--font-serif)", fontSize: 17, fontWeight: 500,
@@ -65,7 +65,7 @@ const Favorites = () => {
           )}
         </div>
       </main>
-    </>
+    </div>
   );
 };
 

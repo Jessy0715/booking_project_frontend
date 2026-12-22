@@ -3,7 +3,7 @@ import { Skeleton, Alert, Button } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 import { useSearchRoomsQuery } from "@/services/bookingApi.generated";
-import { normalizeFacility, parseMinCapacity } from "@/utils/roomFilters";
+import { MAX_FILTER_TEXT_LENGTH, normalizeFacility, parseMinCapacity } from "@/utils/roomFilters";
 import { useFavorites } from "@/hooks/useFavorites";
 import FavoriteButton from "@/components/FavoriteButton";
 import RoomReviews from "./RoomReviews";
@@ -159,6 +159,7 @@ const Room = () => {
         <input
           aria-label="搜尋空間名稱或說明"
           placeholder="搜尋空間名稱或說明…"
+          maxLength={MAX_FILTER_TEXT_LENGTH}
           value={keywordDraft}
           onChange={(e) => setKeywordDraft(e.target.value)}
           style={{
@@ -186,6 +187,7 @@ const Room = () => {
         <input
           aria-label="設備名稱"
           placeholder="設備（如：柔光箱）"
+          maxLength={MAX_FILTER_TEXT_LENGTH}
           value={facilityDraft}
           onChange={(e) => setFacilityDraft(e.target.value)}
           style={{ ...selectStyle, flex: "1 1 140px", minWidth: 120, padding: "0 12px" }}

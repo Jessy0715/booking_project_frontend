@@ -71,6 +71,17 @@ describe("RoomInfo 頁 smoke test", () => {
     expect(screen.getByText("自然光棚 A")).toBeInTheDocument();
   });
 
+  it("搜尋框與設備最多 50 字，容納人數超過 1000 當場提示", () => {
+    renderWithProviders(<RoomInfo />, { route: "/roomInfo" });
+
+    expect(screen.getByLabelText("搜尋空間名稱或說明")).toHaveAttribute("maxLength", "50");
+    expect(screen.getByLabelText("設備名稱")).toHaveAttribute("maxLength", "50");
+
+    fireEvent.change(screen.getByLabelText("容納人數下限"), { target: { value: "1500" } });
+    expect(screen.getByRole("alert")).toHaveTextContent("人數不可超過 1000");
+    expect(screen.getByRole("button", { name: "篩選" })).toBeDisabled();
+  });
+
   it("容納人數輸入負數時顯示錯誤並停用篩選按鈕", () => {
     renderWithProviders(<RoomInfo />, { route: "/roomInfo" });
 

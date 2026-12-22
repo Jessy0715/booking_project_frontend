@@ -1,4 +1,6 @@
-const MAX_CAPACITY = 10000;
+/** 與後端 GET /api/rooms 的上限一致（後端才是真正的防線，前端只是提早提示）。 */
+export const MAX_CAPACITY = 1000;
+export const MAX_FILTER_TEXT_LENGTH = 50;
 
 export type ParsedMinCapacity = { value?: number; error?: string };
 

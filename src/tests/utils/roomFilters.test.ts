@@ -27,3 +27,10 @@ describe("normalizeFacility", () => {
     expect(normalizeFacility("   ")).toBeUndefined();
   });
 });
+
+describe("parseMinCapacity 上限與後端一致", () => {
+  it("1000 可以，1001 顯示錯誤", () => {
+    expect(parseMinCapacity("1000")).toEqual({ value: 1000 });
+    expect(parseMinCapacity("1001").error).toBe("人數不可超過 1000");
+  });
+});

@@ -2,6 +2,18 @@ import { fireEvent, screen } from "@testing-library/react";
 import { renderWithProviders } from "@/utils/renderWithProviders";
 import RoomInfo from "@/pages/roomInfo/index";
 
+const mockRoom2 = {
+  id: 2,
+  roomImg: "room2.jpg",
+  title: "黑幕棚 B",
+  desc: "適合人像",
+  price: { morning: 400, afternoon: 700, night: 500 },
+  floor: "4F",
+  area: 15,
+  capacity: 4,
+  facilities: [],
+};
+
 const mockRoom = {
   id: 1,
   roomImg: "room.jpg",
@@ -27,7 +39,7 @@ jest.mock("@/components/notifications/NotificationBell", () => ({ __esModule: tr
 jest.mock("@/services/bookingApi.generated", () => ({
   useLogoutMutation: () => [jest.fn()],
   useSearchRoomsQuery: () => ({
-    data: { data: [mockRoom] },
+    data: { data: [mockRoom, mockRoom2] },
     isLoading: false,
     isError: false,
   }),
@@ -40,7 +52,23 @@ describe("RoomInfo 頁 smoke test", () => {
     expect(screen.getByRole("heading", { name: "Lumino 自然光攝影棚" })).toBeInTheDocument();
     expect(screen.getByText("精選空間", { selector: "span" })).toBeInTheDocument();
     expect(screen.getByText("自然光棚 A")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "前往預約" })).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: "前往預約" })).toHaveLength(2);
+  });
+
+  it("關鍵字輸入時不篩選，按下篩選才生效，清除後恢復", () => {
+    renderWithProviders(<RoomInfo />, { route: "/roomInfo" });
+
+    fireEvent.change(screen.getByLabelText("搜尋空間名稱或說明"), { target: { value: "黑幕" } });
+    expect(screen.getByText("自然光棚 A")).toBeInTheDocument();
+    expect(screen.getByText("黑幕棚 B")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "篩選" }));
+    expect(screen.queryByText("自然光棚 A")).not.toBeInTheDocument();
+    expect(screen.getByText("黑幕棚 B")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "清除篩選" }));
+    expect(screen.getByLabelText("搜尋空間名稱或說明")).toHaveValue("");
+    expect(screen.getByText("自然光棚 A")).toBeInTheDocument();
   });
 
   it("容納人數輸入負數時顯示錯誤並停用篩選按鈕", () => {

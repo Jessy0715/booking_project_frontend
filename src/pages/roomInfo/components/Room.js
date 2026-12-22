@@ -37,12 +37,13 @@ const Room = () => {
   const [currentPage, setCurrentPage] = useState(1);
 
   // ── 篩選 / 排序 state ────────────────────────────────────────────
-  const [keyword, setKeyword] = useState("");
   const [sortBy,  setSortBy]  = useState("default");
-  // 容納人數、設備：輸入中的草稿與「已套用」的值分開，按下篩選才送 API
+  // 關鍵字、容納人數、設備：輸入中的草稿與「已套用」的值分開，按下篩選才生效
+  const [keywordDraft, setKeywordDraft] = useState("");
   const [capacityDraft, setCapacityDraft] = useState("");
   const [facilityDraft, setFacilityDraft] = useState("");
-  const [applied, setApplied] = useState({ minCapacity: undefined, facility: undefined });
+  const [applied, setApplied] = useState({ keyword: "", minCapacity: undefined, facility: undefined });
+  const keyword = applied.keyword;
 
   const { data, isLoading, isFetching, isError, refetch } = useSearchRoomsQuery({
     pageSize: 100,
@@ -90,15 +91,19 @@ const Room = () => {
   const handleApplyFilters = (e) => {
     e.preventDefault();
     if (capacityCheck.error) return;
-    setApplied({ minCapacity: capacityCheck.value, facility: normalizeFacility(facilityDraft) });
+    setApplied({
+      keyword: keywordDraft.trim(),
+      minCapacity: capacityCheck.value,
+      facility: normalizeFacility(facilityDraft),
+    });
   };
 
   const clearFilters = () => {
-    setKeyword("");
+    setKeywordDraft("");
     setSortBy("default");
     setCapacityDraft("");
     setFacilityDraft("");
-    setApplied({ minCapacity: undefined, facility: undefined });
+    setApplied({ keyword: "", minCapacity: undefined, facility: undefined });
   };
 
   const handlePageChange = (page) => {
@@ -154,8 +159,8 @@ const Room = () => {
         <input
           aria-label="搜尋空間名稱或說明"
           placeholder="搜尋空間名稱或說明…"
-          value={keyword}
-          onChange={(e) => setKeyword(e.target.value)}
+          value={keywordDraft}
+          onChange={(e) => setKeywordDraft(e.target.value)}
           style={{
             ...selectStyle,
             flex: "1 1 180px", minWidth: 140,

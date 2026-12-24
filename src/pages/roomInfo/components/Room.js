@@ -118,9 +118,9 @@ const Room = () => {
         <div key={i} style={{
           background: "var(--surface)", border: "1px solid var(--border-light)",
           borderRadius: "var(--r)", padding: 20, marginBottom: 16,
-          display: "flex", gap: 24,
+          display: "flex", flexDirection: isMobile ? "column" : "row", gap: isMobile ? 12 : 24,
         }}>
-          <Skeleton variant="rectangular" width={200} height={148} sx={{ borderRadius: 1, flexShrink: 0 }} />
+          <Skeleton variant="rectangular" width={isMobile ? "100%" : 200} height={isMobile ? 180 : 148} sx={{ borderRadius: 1, flexShrink: 0 }} />
           <div style={{ flex: 1 }}>
             <Skeleton width="40%" height={24} />
             <Skeleton width="80%" height={16} sx={{ mt: 1 }} />
@@ -416,7 +416,7 @@ const Room = () => {
 
       {/* ── 分頁 ──────────────────────────────────────────────── */}
       {totalPages > 1 && (
-        <div style={{ display: "flex", justifyContent: "flex-end", gap: 6, marginTop: 24 }}>
+        <div style={{ display: "flex", justifyContent: "flex-end", flexWrap: "wrap", gap: 6, marginTop: 24 }}>
           <button className="pg-btn" disabled={currentPage === 1} onClick={() => handlePageChange(currentPage - 1)}>‹</button>
           {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
             <button

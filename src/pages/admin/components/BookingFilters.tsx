@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { useBreakpoint } from "@/hooks/useBreakpoint";
 import { isDateRangeInvalid, type BookingFilterValues } from "@/utils/bookingFilters";
 
 type Props = {
@@ -21,6 +22,16 @@ const dateLabelStyle: CSSProperties = {
 
 const BookingFilters = ({ filters, rooms, onFilterChange, onClear }: Props) => {
   const hasFilter = Object.values(filters).some(Boolean);
+  const { isMobile } = useBreakpoint();
+
+  // 手機版改用彈性寬度：固定的 minWidth 相加會超過 390px
+  const selectStyle = (hasValue: boolean, minWidth: number, mobileFlex: string): CSSProperties =>
+    isMobile
+      ? { ...controlStyle(hasValue, 0), flex: mobileFlex }
+      : controlStyle(hasValue, minWidth);
+  const dateFieldStyle: CSSProperties = isMobile ? { ...dateLabelStyle, flex: "1 1 100%" } : dateLabelStyle;
+  const dateInputStyle = (hasValue: boolean): CSSProperties =>
+    isMobile ? { ...controlStyle(hasValue, 0), flex: 1 } : controlStyle(hasValue, 140);
 
   return (
     <div style={{ marginBottom: 20 }}>
@@ -29,7 +40,7 @@ const BookingFilters = ({ filters, rooms, onFilterChange, onClear }: Props) => {
           aria-label="場地"
           value={filters.roomId}
           onChange={(e) => onFilterChange("roomId", e.target.value)}
-          style={controlStyle(Boolean(filters.roomId), 160)}
+          style={selectStyle(Boolean(filters.roomId), 160, "1 1 100%")}
         >
           <option value="">全部場地</option>
           {rooms.map((r) => <option key={r.id} value={String(r.id)}>{r.title}</option>)}
@@ -38,7 +49,7 @@ const BookingFilters = ({ filters, rooms, onFilterChange, onClear }: Props) => {
           aria-label="時段"
           value={filters.timeSlot}
           onChange={(e) => onFilterChange("timeSlot", e.target.value)}
-          style={controlStyle(Boolean(filters.timeSlot), 120)}
+          style={selectStyle(Boolean(filters.timeSlot), 120, "1 1 0")}
         >
           <option value="">全部時段</option>
           <option value="morning">上午</option>
@@ -49,29 +60,29 @@ const BookingFilters = ({ filters, rooms, onFilterChange, onClear }: Props) => {
           aria-label="狀態"
           value={filters.status}
           onChange={(e) => onFilterChange("status", e.target.value)}
-          style={controlStyle(Boolean(filters.status), 120)}
+          style={selectStyle(Boolean(filters.status), 120, "1 1 0")}
         >
           <option value="">全部狀態</option>
           <option value="pending">審核中</option>
           <option value="approved">已核准</option>
           <option value="rejected">已拒絕</option>
         </select>
-        <label style={dateLabelStyle}>
+        <label style={dateFieldStyle}>
           起始日期
           <input
             type="date"
             value={filters.dateFrom}
             onChange={(e) => onFilterChange("dateFrom", e.target.value)}
-            style={controlStyle(Boolean(filters.dateFrom), 140)}
+            style={dateInputStyle(Boolean(filters.dateFrom))}
           />
         </label>
-        <label style={dateLabelStyle}>
+        <label style={dateFieldStyle}>
           結束日期
           <input
             type="date"
             value={filters.dateTo}
             onChange={(e) => onFilterChange("dateTo", e.target.value)}
-            style={controlStyle(Boolean(filters.dateTo), 140)}
+            style={dateInputStyle(Boolean(filters.dateTo))}
           />
         </label>
         {hasFilter && (

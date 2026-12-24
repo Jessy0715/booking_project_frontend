@@ -234,7 +234,7 @@ const MyBookings = () => {
                 <div style={{ padding: isMobile ? "14px" : "16px 20px", display: "flex", flexDirection: isMobile ? "column" : "row", alignItems: isMobile ? "stretch" : "flex-start", gap: isMobile ? 10 : 16 }}>
 
                   {/* 左側：場地 + 日期時段 */}
-                  <div style={{ flex: 1, minWidth: 0 }}>
+                  <div style={{ flex: 1, minWidth: 0, overflowWrap: "anywhere" }}>
                     <div style={{ fontFamily: "var(--font-serif)", fontSize: 14.5, fontWeight: 500, color: "var(--text)", marginBottom: 6, letterSpacing: "0.02em" }}>
                       {b.roomTitle || "未知場地"}
                     </div>
@@ -331,7 +331,7 @@ const MyBookings = () => {
           border: `1px solid ${toast.ok ? "var(--green)" : "oklch(0.78 0.1 15)"}`,
           color: toast.ok ? "var(--green)" : "oklch(0.42 0.14 15)",
           fontFamily: "var(--font-sans)", boxShadow: "var(--shadow-md)",
-          animation: "fadeUp 0.3s ease", zIndex: 9999, whiteSpace: "nowrap",
+          animation: "fadeUp 0.3s ease", zIndex: 9999, width: "max-content", maxWidth: "calc(100vw - 24px)",
         }}>
           {toast.msg}
         </div>

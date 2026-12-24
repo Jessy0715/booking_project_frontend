@@ -93,8 +93,8 @@ const RoomManager = ({ roomKeyword, onKeywordChange }) => {
             key={room.id}
             style={{
               background: "var(--surface)", border: "1px solid var(--border-light)",
-              borderRadius: "var(--r)", padding: 20, display: "flex", gap: 20,
-              alignItems: "flex-start",
+              borderRadius: "var(--r)", padding: isMobile ? 14 : 20, display: "flex", gap: isMobile ? 12 : 20,
+              alignItems: "flex-start", flexWrap: isMobile ? "wrap" : "nowrap",
               animation: `fadeUp 0.4s ease ${idx * 0.05}s both`,
               transition: "border-color 0.15s, box-shadow 0.15s",
             }}
@@ -154,7 +154,7 @@ const RoomManager = ({ roomKeyword, onKeywordChange }) => {
             </div>
 
             {/* Actions */}
-            <div style={{ display: "flex", flexDirection: "column", gap: 8, flexShrink: 0 }}>
+            <div style={{ display: "flex", flexDirection: isMobile ? "row" : "column", justifyContent: "flex-end", flexBasis: isMobile ? "100%" : "auto", gap: 8, flexShrink: 0 }}>
               <button
                 onClick={() => handleOpenEdit(room)}
                 style={{ padding: "6px 14px", background: "transparent", border: "1px solid var(--border)", borderRadius: 7, fontSize: 12, color: "var(--text-secondary)", cursor: "pointer", fontFamily: "var(--font-sans)", transition: "all 0.15s" }}
@@ -189,11 +189,11 @@ const RoomManager = ({ roomKeyword, onKeywordChange }) => {
 
       {/* Room Pagination */}
       {rooms.length > 0 && (
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 20, fontSize: 12, color: "var(--text-muted)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginTop: 20, fontSize: 12, color: "var(--text-muted)" }}>
           <span>
             共 {rooms.length} 筆，第 {roomPage * roomRowsPerPage + 1}–{Math.min((roomPage + 1) * roomRowsPerPage, rooms.length)} 筆
           </span>
-          <div style={{ display: "flex", gap: 5, alignItems: "center" }}>
+          <div style={{ display: "flex", gap: 5, alignItems: "center", flexWrap: "wrap" }}>
             <span style={{ marginRight: 4 }}>每頁：</span>
             <select
               value={roomRowsPerPage}

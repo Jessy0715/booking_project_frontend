@@ -11,4 +11,3 @@ npm install
 npm start          # http://localhost:3000
 ```
 
-後端網址可用環境變數 `REACT_APP_API_URL` 覆蓋。架構、指令與部署等細節見 [docs/project-overview.md](docs/project-overview.md)。

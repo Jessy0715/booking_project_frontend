@@ -1,4 +1,7 @@
 import { useBreakpoint } from "@/hooks/useBreakpoint";
+import EmptyState from "@/components/states/EmptyState";
+import ErrorState from "@/components/states/ErrorState";
+import LoadingState from "@/components/states/LoadingState";
 import { useBookingReview } from "./useBookingReview";
 import { useRejectBooking } from "./useRejectBooking";
 import RejectBookingDialog from "./RejectBookingDialog";
@@ -134,22 +137,22 @@ const BookingReview = ({ roomKeyword }) => {
             ))}
             {bookingsError && (
               <tr>
-                <td colSpan={7} style={{ textAlign: "center", padding: "48px 0", color: "oklch(0.50 0.14 15)", fontSize: 13 }}>
-                  預約資料載入失敗，請重新整理頁面
+                <td colSpan={7} style={{ padding: 16 }}>
+                  <ErrorState message="預約資料載入失敗，請重新整理頁面" />
                 </td>
               </tr>
             )}
             {isBookingsLoading && (
               <tr>
-                <td colSpan={7} style={{ textAlign: "center", padding: "48px 0", color: "var(--text-muted)", fontSize: 13 }}>
-                  載入中…
+                <td colSpan={7}>
+                  <LoadingState />
                 </td>
               </tr>
             )}
             {!isBookingsLoading && !bookingsError && processedBookings.length === 0 && (
               <tr>
-                <td colSpan={7} style={{ textAlign: "center", padding: "48px 0", color: "var(--text-muted)", fontSize: 13 }}>
-                  {hasFilter ? "查無符合的預約紀錄" : "目前無預約申請"}
+                <td colSpan={7}>
+                  <EmptyState isBare message={hasFilter ? "查無符合的預約紀錄" : "目前無預約申請"} />
                 </td>
               </tr>
             )}

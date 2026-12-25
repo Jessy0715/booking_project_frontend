@@ -3,6 +3,9 @@ import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import Header from "@/components/Header";
 import CalendarActions from "@/components/calendarActions/CalendarActions";
+import EmptyState from "@/components/states/EmptyState";
+import ErrorState from "@/components/states/ErrorState";
+import LoadingState from "@/components/states/LoadingState";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 import { useSearchBookingsQuery, useCancelBookingMutation } from "@/services/bookingApi.generated";
 import "@/services/bookingTags";
@@ -173,48 +176,15 @@ const MyBookings = () => {
         {/* ── Booking List ─────────────────────────────────────────── */}
         <div key={activeTab} className="page-enter">
         {isLoading ? (
-          <div style={{ textAlign: "center", padding: "60px 0", color: "var(--text-muted)", fontSize: 13 }}>
-            載入中…
-          </div>
+          <LoadingState />
         ) : bookingsError ? (
-          <div style={{
-            textAlign: "center", padding: "64px 0",
-            color: "oklch(0.50 0.14 15)", fontSize: 13,
-            background: "var(--surface)", border: "1px solid var(--border-light)",
-            borderRadius: "var(--r)",
-          }}>
-            預約紀錄載入失敗，請重新整理頁面
-            <div style={{ marginTop: 16 }}>
-              <button
-                onClick={() => refetch()}
-                style={{ padding: "8px 20px", background: "transparent", color: "var(--text-secondary)", border: "1px solid var(--border)", borderRadius: 7, fontSize: 13, cursor: "pointer", fontFamily: "var(--font-sans)" }}
-              >
-                重試
-              </button>
-            </div>
-          </div>
+          <ErrorState message="預約紀錄載入失敗，請重新整理頁面" onRetry={refetch} />
         ) : filtered.length === 0 ? (
-          <div style={{
-            textAlign: "center", padding: "64px 0",
-            color: "var(--text-muted)", fontSize: 13,
-            background: "var(--surface)", border: "1px solid var(--border-light)",
-            borderRadius: "var(--r)",
-          }}>
-            <div style={{ fontSize: 32, marginBottom: 12, opacity: 0.4 }}>📋</div>
-            {activeTab === "all" ? "您尚無任何預約紀錄" : `目前無「${TABS.find(t => t.key === activeTab)?.label}」的預約`}
-            {activeTab === "all" && (
-              <div style={{ marginTop: 16 }}>
-                <button
-                  onClick={() => navigate("/roomInfo")}
-                  style={{ padding: "8px 20px", background: "var(--accent)", color: "white", border: "none", borderRadius: 7, fontSize: 13, fontWeight: 500, cursor: "pointer", fontFamily: "var(--font-sans)" }}
-                  onMouseEnter={(e) => { e.currentTarget.style.background = "var(--accent-hover)"; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.background = "var(--accent)"; }}
-                >
-                  前往預約場地
-                </button>
-              </div>
-            )}
-          </div>
+          <EmptyState
+            icon="📋"
+            message={activeTab === "all" ? "您尚無任何預約紀錄" : `目前無「${TABS.find(t => t.key === activeTab)?.label}」的預約`}
+            action={activeTab === "all" ? { label: "前往預約場地", onClick: () => navigate("/roomInfo") } : undefined}
+          />
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             {filtered.map((b, idx) => (

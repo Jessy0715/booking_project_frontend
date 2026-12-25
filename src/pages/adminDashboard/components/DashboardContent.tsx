@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
-import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
-import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";
+import ErrorState from "@/components/states/ErrorState";
+import LoadingState from "@/components/states/LoadingState";
 import { useDashboardStats } from "../useDashboardStats";
 import { currentMonthRange, isRangeInvalid, toRoomBarItems, toTimeSlotBarItems } from "../utils";
 import BarChartCard from "./BarChartCard";
@@ -24,21 +24,14 @@ const DashboardContent = () => {
     <Box sx={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 2 }}>
       <DateRangeFilter range={range} onChange={setRange} />
       {isLoading && (
-        <Box sx={{ display: "flex", justifyContent: "center", py: 8 }}>
-          <CircularProgress aria-label="統計資料載入中" sx={{ color: "var(--accent)" }} />
-        </Box>
+        <LoadingState label="統計資料載入中">
+          <Box sx={{ display: "flex", justifyContent: "center", py: 8 }}>
+            <CircularProgress aria-label="統計資料載入中" sx={{ color: "var(--accent)" }} />
+          </Box>
+        </LoadingState>
       )}
       {!isLoading && !rangeInvalid && (isError || !stats) && (
-        <Alert
-          severity="error"
-          action={
-            <Button color="inherit" size="small" disabled={isFetching} onClick={() => refetch()}>
-              重試
-            </Button>
-          }
-        >
-          統計資料載入失敗，請稍後再試
-        </Alert>
+        <ErrorState message="統計資料載入失敗，請稍後再試" onRetry={refetch} isRetrying={isFetching} />
       )}
       {stats && !isLoading && !rangeInvalid && (
         <>

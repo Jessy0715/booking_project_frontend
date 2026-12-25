@@ -1,6 +1,9 @@
-import { Alert, Button, Skeleton } from "@mui/material";
+import { Skeleton } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
+import EmptyState from "@/components/states/EmptyState";
+import ErrorState from "@/components/states/ErrorState";
+import LoadingState from "@/components/states/LoadingState";
 import { useFavorites } from "@/hooks/useFavorites";
 import FavoriteRoomCard from "./components/FavoriteRoomCard";
 
@@ -21,39 +24,21 @@ const Favorites = () => {
           </h1>
 
           {isError && (
-            <Alert
-              severity="error"
-              sx={{ mb: 2 }}
-              action={<Button color="inherit" size="small" onClick={refetch}>重試</Button>}
-            >
-              無法取得收藏清單，請稍後再試。
-            </Alert>
+            <ErrorState message="無法取得收藏清單，請稍後再試。" onRetry={refetch} sx={{ mb: 2 }} />
           )}
-          {actionError && <Alert severity="error" sx={{ mb: 2 }}>{actionError}</Alert>}
+          {actionError && <ErrorState message={actionError} sx={{ mb: 2 }} />}
 
           {isLoading && (
-            <div role="status" aria-label="載入中">
+            <LoadingState label="載入中">
               {[1, 2].map((i) => <Skeleton key={i} variant="rectangular" height={120} sx={{ mb: 2, borderRadius: 1 }} />)}
-            </div>
+            </LoadingState>
           )}
 
           {!isLoading && !isError && rooms.length === 0 && (
-            <div style={{
-              textAlign: "center", padding: "52px 0", background: "var(--surface)",
-              border: "1px solid var(--border-light)", borderRadius: "var(--r)",
-              color: "var(--text-muted)", fontSize: 13,
-            }}>
-              還沒有收藏的場地
-              <div style={{ marginTop: 12 }}>
-                <button
-                  type="button"
-                  onClick={() => navigate("/roomInfo")}
-                  style={{ fontSize: 12, color: "var(--accent)", background: "none", border: "none", cursor: "pointer", textDecoration: "underline" }}
-                >
-                  去逛逛精選空間
-                </button>
-              </div>
-            </div>
+            <EmptyState
+              message="還沒有收藏的場地"
+              action={{ label: "去逛逛精選空間", onClick: () => navigate("/roomInfo"), variant: "link" }}
+            />
           )}
 
           {rooms.length > 0 && (

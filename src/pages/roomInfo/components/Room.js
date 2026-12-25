@@ -1,11 +1,14 @@
 import { useState, useEffect, useMemo } from "react";
-import { Skeleton, Alert, Button } from "@mui/material";
+import { Skeleton } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 import { useSearchRoomsQuery } from "@/services/bookingApi.generated";
 import { MAX_FILTER_TEXT_LENGTH, normalizeFacility, parseMinCapacity } from "@/utils/roomFilters";
 import { useFavorites } from "@/hooks/useFavorites";
 import FavoriteButton from "@/components/FavoriteButton";
+import EmptyState from "@/components/states/EmptyState";
+import ErrorState from "@/components/states/ErrorState";
+import LoadingState from "@/components/states/LoadingState";
 import RoomReviews from "./RoomReviews";
 import RoomGallery from "./RoomGallery";
 import { getRoomImages } from "../utils";
@@ -114,20 +117,22 @@ const Room = () => {
   // ── 骨架 ────────────────────────────────────────────────────────
   if (isLoading) return (
     <div style={{ maxWidth: 880, margin: "0 auto", padding: "32px 24px" }}>
-      {[1, 2, 3].map((i) => (
-        <div key={i} style={{
-          background: "var(--surface)", border: "1px solid var(--border-light)",
-          borderRadius: "var(--r)", padding: 20, marginBottom: 16,
-          display: "flex", flexDirection: isMobile ? "column" : "row", gap: isMobile ? 12 : 24,
-        }}>
-          <Skeleton variant="rectangular" width={isMobile ? "100%" : 200} height={isMobile ? 180 : 148} sx={{ borderRadius: 1, flexShrink: 0 }} />
-          <div style={{ flex: 1 }}>
-            <Skeleton width="40%" height={24} />
-            <Skeleton width="80%" height={16} sx={{ mt: 1 }} />
-            <Skeleton variant="rectangular" height={72} sx={{ mt: 2, borderRadius: 1 }} />
+      <LoadingState label="載入中">
+        {[1, 2, 3].map((i) => (
+          <div key={i} style={{
+            background: "var(--surface)", border: "1px solid var(--border-light)",
+            borderRadius: "var(--r)", padding: 20, marginBottom: 16,
+            display: "flex", flexDirection: isMobile ? "column" : "row", gap: isMobile ? 12 : 24,
+          }}>
+            <Skeleton variant="rectangular" width={isMobile ? "100%" : 200} height={isMobile ? 180 : 148} sx={{ borderRadius: 1, flexShrink: 0 }} />
+            <div style={{ flex: 1 }}>
+              <Skeleton width="40%" height={24} />
+              <Skeleton width="80%" height={16} sx={{ mt: 1 }} />
+              <Skeleton variant="rectangular" height={72} sx={{ mt: 2, borderRadius: 1 }} />
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </LoadingState>
     </div>
   );
 
@@ -252,18 +257,10 @@ const Room = () => {
 
       {/* ── 載入失敗 ──────────────────────────────────────────── */}
       {isError && (
-        <Alert
-          severity="error"
-          sx={{ mb: 2 }}
-          action={<Button color="inherit" size="small" onClick={refetch}>重試</Button>}
-        >
-          無法取得場地資料，請確認後端是否啟動。
-        </Alert>
+        <ErrorState message="無法取得場地資料，請確認後端是否啟動。" onRetry={refetch} sx={{ mb: 2 }} />
       )}
 
-      {favoriteError && (
-        <Alert severity="error" sx={{ mb: 2 }}>{favoriteError}</Alert>
-      )}
+      {favoriteError && <ErrorState message={favoriteError} sx={{ mb: 2 }} />}
 
       {isFetching && !isError && (
         <div role="status" style={{ fontSize: 12, color: "var(--text-muted)", marginBottom: 12 }}>
@@ -273,22 +270,11 @@ const Room = () => {
 
       {/* ── 無結果 ────────────────────────────────────────────── */}
       {!isError && pagedRooms.length === 0 && (
-        <div style={{
-          textAlign: "center", padding: "52px 0",
-          background: "var(--surface)", border: "1px solid var(--border-light)",
-          borderRadius: "var(--r)", color: "var(--text-muted)", fontSize: 13,
-        }}>
-          <div style={{ fontSize: 28, marginBottom: 10, opacity: 0.4 }}>🔍</div>
-          找不到符合條件的場地
-          <div style={{ marginTop: 12 }}>
-            <button
-              onClick={clearFilters}
-              style={{ fontSize: 12, color: "var(--accent)", background: "none", border: "none", cursor: "pointer", textDecoration: "underline" }}
-            >
-              清除所有篩選
-            </button>
-          </div>
-        </div>
+        <EmptyState
+          icon="🔍"
+          message="找不到符合條件的場地"
+          action={{ label: "清除所有篩選", onClick: clearFilters, variant: "link" }}
+        />
       )}
 
       {/* ── 卡片列表 ──────────────────────────────────────────── */}

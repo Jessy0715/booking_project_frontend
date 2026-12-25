@@ -1,6 +1,8 @@
-import { Alert, Button, CircularProgress, TextField } from "@mui/material";
+import { Button, CircularProgress, TextField } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import Header from "@/components/Header";
+import EmptyState from "@/components/states/EmptyState";
+import ErrorState from "@/components/states/ErrorState";
 import { MAX_REQUIREMENT_LENGTH, useRoomRecommend } from "./useRoomRecommend";
 
 const AiRecommend = () => {
@@ -49,16 +51,10 @@ const AiRecommend = () => {
             </div>
           </form>
 
-          {errorMessage && <Alert severity="error" sx={{ mb: 2 }}>{errorMessage}</Alert>}
+          {errorMessage && <ErrorState message={errorMessage} sx={{ mb: 2 }} />}
 
           {recommendations && recommendations.length === 0 && (
-            <div style={{
-              textAlign: "center", padding: "40px 0", background: "var(--surface)",
-              border: "1px solid var(--border-light)", borderRadius: "var(--r)",
-              color: "var(--text-muted)", fontSize: 13,
-            }}>
-              目前沒有適合的推薦，請換個說法再試一次
-            </div>
+            <EmptyState message="目前沒有適合的推薦，請換個說法再試一次" />
           )}
 
           {recommendations && recommendations.length > 0 && (

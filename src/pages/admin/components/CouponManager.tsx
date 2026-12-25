@@ -1,4 +1,7 @@
 import { Alert, Box, Button, CircularProgress, MenuItem, TextField } from "@mui/material";
+import EmptyState from "@/components/states/EmptyState";
+import ErrorState from "@/components/states/ErrorState";
+import LoadingState from "@/components/states/LoadingState";
 import { describeDiscount, formatUtcDateTime } from "@/utils/coupon";
 import { useCouponManager } from "./useCouponManager";
 
@@ -71,15 +74,15 @@ const CouponManager = () => {
       <h2 style={{ fontFamily: "var(--font-serif)", fontSize: 18, fontWeight: 500, margin: "0 0 16px" }}>優惠碼列表</h2>
 
       {isLoading ? (
-        <Box role="status" sx={{ display: "flex", alignItems: "center", gap: 1, color: "var(--text-muted)" }}>
-          <CircularProgress size={18} /> 載入中…
-        </Box>
+        <LoadingState label="載入中">
+          <Box sx={{ display: "flex", alignItems: "center", gap: 1, color: "var(--text-muted)" }}>
+            <CircularProgress size={18} /> 載入中…
+          </Box>
+        </LoadingState>
       ) : isError ? (
-        <Alert severity="error" action={<Button color="inherit" size="small" onClick={refetch}>重試</Button>}>
-          優惠碼載入失敗，請稍後再試
-        </Alert>
+        <ErrorState message="優惠碼載入失敗，請稍後再試" onRetry={refetch} />
       ) : coupons.length === 0 ? (
-        <p style={{ color: "var(--text-muted)", fontSize: 14 }}>尚未建立任何優惠碼</p>
+        <EmptyState message="尚未建立任何優惠碼" />
       ) : (
         <Box sx={{ overflowX: "auto", border: "1px solid var(--border-light)", borderRadius: "var(--r)", background: "var(--surface)" }}>
           <Box component="table" sx={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>

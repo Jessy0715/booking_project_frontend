@@ -1,5 +1,8 @@
 import { Search as SearchIcon } from "@mui/icons-material";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
+import EmptyState from "@/components/states/EmptyState";
+import ErrorState from "@/components/states/ErrorState";
+import LoadingState from "@/components/states/LoadingState";
 import RoomFormDialog from "./RoomFormDialog";
 import { useRoomManager } from "./useRoomManager";
 
@@ -85,9 +88,7 @@ const RoomManager = ({ roomKeyword, onKeywordChange }) => {
 
       {/* Room Cards */}
       <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-        {roomsLoading && (
-          <div style={{ textAlign: "center", padding: "48px 0", color: "var(--text-muted)", fontSize: 13 }}>載入中…</div>
-        )}
+        {roomsLoading && <LoadingState />}
         {!roomsLoading && pagedRooms.map((room, idx) => (
           <div
             key={room.id}
@@ -175,16 +176,8 @@ const RoomManager = ({ roomKeyword, onKeywordChange }) => {
           </div>
         ))}
 
-        {!roomsLoading && roomsError && (
-          <div style={{ textAlign: "center", padding: "52px 0", color: "oklch(0.50 0.14 15)", fontSize: 13 }}>
-            場地資料載入失敗，請重新整理頁面
-          </div>
-        )}
-        {!roomsLoading && !roomsError && rooms.length === 0 && (
-          <div style={{ textAlign: "center", padding: "52px 0", color: "var(--text-muted)", fontSize: 14 }}>
-            尚無場地資料
-          </div>
-        )}
+        {!roomsLoading && roomsError && <ErrorState message="場地資料載入失敗，請重新整理頁面" />}
+        {!roomsLoading && !roomsError && rooms.length === 0 && <EmptyState message="尚無場地資料" />}
       </div>
 
       {/* Room Pagination */}

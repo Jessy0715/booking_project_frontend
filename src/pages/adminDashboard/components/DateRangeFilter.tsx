@@ -10,10 +10,14 @@ const inputStyle: CSSProperties = {
   fontSize: 13, fontFamily: "var(--font-sans)", background: "var(--surface)", color: "var(--text)",
 };
 
-const labelStyle: CSSProperties = {
-  display: "inline-flex", alignItems: "center", gap: 6,
+// 手機：兩個日期各佔一半寬，文字在輸入框上方；桌機：文字與輸入框同一行
+const labelSx = {
+  display: "flex", flexDirection: { xs: "column", sm: "row" }, alignItems: { xs: "stretch", sm: "center" },
+  gap: { xs: 0.5, sm: 0.75 }, minWidth: 0,
   fontSize: 12, color: "var(--text-muted)", fontFamily: "var(--font-sans)",
-};
+} as const;
+
+const dateInputStyle: CSSProperties = { ...inputStyle, minWidth: 0, width: "100%", boxSizing: "border-box" };
 
 const DateRangeFilter = ({ range, onChange }: Props) => {
   const thisMonth = currentMonthRange();
@@ -21,19 +25,25 @@ const DateRangeFilter = ({ range, onChange }: Props) => {
 
   return (
     <Box>
-      <Box sx={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 1.25 }}>
-        <label style={labelStyle}>
+      <Box
+        sx={{
+          display: { xs: "grid", sm: "flex" }, gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
+          flexWrap: "wrap", alignItems: { xs: "end", sm: "center" }, gap: 1.25,
+        }}
+      >
+        <Box component="label" sx={labelSx}>
           起始日期
-          <input type="date" value={range.from} onChange={(e) => onChange({ ...range, from: e.target.value })} style={inputStyle} />
-        </label>
-        <label style={labelStyle}>
+          <input type="date" value={range.from} onChange={(e) => onChange({ ...range, from: e.target.value })} style={dateInputStyle} />
+        </Box>
+        <Box component="label" sx={labelSx}>
           結束日期
-          <input type="date" value={range.to} onChange={(e) => onChange({ ...range, to: e.target.value })} style={inputStyle} />
-        </label>
+          <input type="date" value={range.to} onChange={(e) => onChange({ ...range, to: e.target.value })} style={dateInputStyle} />
+        </Box>
         {!isCurrentMonth && (
           <button
             type="button"
             onClick={() => onChange(thisMonth)}
+            className="date-range-reset"
             style={{ ...inputStyle, padding: "0 14px", fontSize: 12, background: "transparent", color: "var(--text-muted)", cursor: "pointer" }}
           >
             回到本月

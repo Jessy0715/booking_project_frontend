@@ -182,19 +182,22 @@ const RoomManager = ({ roomKeyword, onKeywordChange }) => {
 
       {/* Room Pagination */}
       {rooms.length > 0 && (
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginTop: 20, fontSize: 12, color: "var(--text-muted)" }}>
+        <div className="admin-pagination">
           <span>
             共 {rooms.length} 筆，第 {roomPage * roomRowsPerPage + 1}–{Math.min((roomPage + 1) * roomRowsPerPage, rooms.length)} 筆
           </span>
-          <div style={{ display: "flex", gap: 5, alignItems: "center", flexWrap: "wrap" }}>
+          <div className="admin-pagination__controls">
+            <span style={{ display: "inline-flex", alignItems: "center" }}>
             <span style={{ marginRight: 4 }}>每頁：</span>
             <select
               value={roomRowsPerPage}
               onChange={(e) => { setRoomRowsPerPage(Number(e.target.value)); setRoomPage(0); }}
-              style={{ border: "1px solid var(--border)", borderRadius: 6, padding: "3px 6px", fontSize: 12, fontFamily: "var(--font-sans)", background: "var(--surface)", color: "var(--text)", outline: "none", marginRight: 8 }}
+              style={{ border: "1px solid var(--border)", borderRadius: 6, padding: "3px 6px", fontSize: 12, fontFamily: "var(--font-sans)", background: "var(--surface)", color: "var(--text)", outline: "none" }}
             >
               {[5, 10, 20].map((n) => <option key={n} value={n}>{n} 筆</option>)}
             </select>
+            </span>
+            <div className="admin-pagination__pages">
             <button className="pg-btn" disabled={roomPage === 0} onClick={() => setRoomPage(0)}>«</button>
             <button className="pg-btn" disabled={roomPage === 0} onClick={() => setRoomPage((p) => p - 1)}>‹</button>
             {Array.from({ length: roomTotalPages }, (_, i) => i)
@@ -206,6 +209,7 @@ const RoomManager = ({ roomKeyword, onKeywordChange }) => {
               ))}
             <button className="pg-btn" disabled={roomPage >= roomTotalPages - 1} onClick={() => setRoomPage((p) => p + 1)}>›</button>
             <button className="pg-btn" disabled={roomPage >= roomTotalPages - 1} onClick={() => setRoomPage(roomTotalPages - 1)}>»</button>
+            </div>
           </div>
         </div>
       )}

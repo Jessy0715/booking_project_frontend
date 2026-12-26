@@ -209,3 +209,17 @@ body {
 }
 .pg-btn:disabled { color: var(--text-muted); opacity: 0.5; cursor: default; }
 .pg-btn.active   { background: var(--accent); border-color: var(--accent); color: white; }
+
+/* 後台分頁（場地管理、預約審核）：桌機左右排列；手機頁碼獨立一行置中放在最下面 */
+.admin-pagination {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: 10px; margin-top: 20px; font-size: 12px; color: var(--text-muted);
+}
+.admin-pagination__controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.admin-pagination__pages { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+@media (max-width: 767px) {
+  .admin-pagination { flex-direction: column; align-items: center; }
+  .admin-pagination__controls { flex-direction: column; width: 100%; }
+  .admin-pagination__pages { justify-content: center; }
+  .date-range-reset { grid-column: 1 / -1; }
+}

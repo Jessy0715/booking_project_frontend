@@ -53,7 +53,7 @@ const KpiCard = ({ title, value, notes = [], children }: KpiCardProps) => (
 type KpiCardsProps = Pick<AdminStats, "bookings" | "revenue">;
 
 const KpiCards = ({ bookings, revenue }: KpiCardsProps) => (
-  <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "repeat(2, minmax(0, 1fr))", md: "repeat(4, minmax(0, 1fr))" } }}>
+  <Box sx={{ display: "grid", gap: 2, gridTemplateColumns: { xs: "repeat(2, minmax(0, 1fr))", md: "repeat(4, minmax(0, 1fr))" } }}>
     <KpiCard title="有效預約" value={`${bookings.total} 筆`} notes={["含審核中與已核准"]} />
     <KpiCard title="待審核" value={`${bookings.pending} 筆`} />
     <KpiCard title="已核准" value={`${bookings.approved} 筆`} />

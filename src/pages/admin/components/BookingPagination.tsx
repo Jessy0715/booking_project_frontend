@@ -20,13 +20,13 @@ const BookingPagination = ({ page, totalPages, total, rowsPerPage, onPageChange,
   return (
     <nav
       aria-label="預約列表分頁"
-      style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginTop: 20, fontSize: 12, color: "var(--text-muted)" }}
+      className="admin-pagination"
     >
       <span>
         共 {total} 筆，第 {firstRow}–{lastRow} 筆
       </span>
-      <div style={{ display: "flex", gap: 5, alignItems: "center", flexWrap: "wrap" }}>
-        <label style={{ display: "inline-flex", alignItems: "center", marginRight: 8 }}>
+      <div className="admin-pagination__controls">
+        <label style={{ display: "inline-flex", alignItems: "center" }}>
           每頁：
           <select
             value={rowsPerPage}
@@ -36,6 +36,7 @@ const BookingPagination = ({ page, totalPages, total, rowsPerPage, onPageChange,
             {ROWS_PER_PAGE_OPTIONS.map((n) => <option key={n} value={n}>{n} 筆</option>)}
           </select>
         </label>
+        <div className="admin-pagination__pages">
         <button type="button" className="pg-btn" aria-label="第一頁" disabled={page <= 1} onClick={() => onPageChange(1)}>«</button>
         <button type="button" className="pg-btn" aria-label="上一頁" disabled={page <= 1} onClick={() => onPageChange(page - 1)}>‹</button>
         {pageNumbers.map((n) => (
@@ -51,6 +52,7 @@ const BookingPagination = ({ page, totalPages, total, rowsPerPage, onPageChange,
         ))}
         <button type="button" className="pg-btn" aria-label="下一頁" disabled={page >= totalPages} onClick={() => onPageChange(page + 1)}>›</button>
         <button type="button" className="pg-btn" aria-label="最後一頁" disabled={page >= totalPages} onClick={() => onPageChange(totalPages)}>»</button>
+        </div>
       </div>
     </nav>
   );

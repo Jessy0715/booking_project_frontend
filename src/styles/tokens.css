@@ -218,9 +218,11 @@ body {
 .admin-pagination__controls { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
 .admin-pagination__pages { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
 @media (max-width: 767px) {
-  .admin-pagination { flex-direction: column; align-items: center; }
-  .admin-pagination__controls { flex-direction: column; width: 100%; }
-  .admin-pagination__pages { justify-content: center; }
+  /* 第一行：「共 N 筆」置左、「每頁」置右；第二行：頁碼置中 */
+  .admin-pagination { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .admin-pagination__controls { display: contents; }
+  .admin-pagination__controls > :first-child { justify-self: end; margin-right: 0 !important; }
+  .admin-pagination__pages { grid-column: 1 / -1; justify-content: center; }
   /* 儀表板：兩個日期各半寬、文字在上；統計卡 2×2 */
   .date-range-row { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end !important; }
   .date-range-field { flex-direction: column; align-items: stretch !important; min-width: 0; }

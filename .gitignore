@@ -26,3 +26,6 @@ yarn-error.log*
 # specs / internal docs
 /src/specs
 /src/docs
+
+# 內部文件，不上傳 GitHub
+docs/

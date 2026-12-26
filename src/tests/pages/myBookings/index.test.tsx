@@ -124,3 +124,23 @@ describe("MyBookings 狀態篩選", () => {
     expect(screen.getByText("黑棚 B")).toBeInTheDocument();
   });
 });
+
+describe("MyBookings 分頁", () => {
+  const extra = Array.from({ length: 10 }, (_, i) => ({
+    id: 100 + i, roomTitle: `測試棚 ${i + 1}`, date: "2026-12-10", timeSlot: "morning", status: "PENDING", reason: "",
+  }));
+  beforeAll(() => { mockBookings.push(...extra); });
+  afterAll(() => { mockBookings.splice(2); });
+
+  it("超過 10 筆時分頁，翻到第 2 頁只顯示剩下的預約", async () => {
+    renderWithProviders(<MyBookings />, { route: "/myBookings" });
+    expect(screen.getByText(/共 12 筆，第 1–10 筆/)).toBeInTheDocument();
+    expect(screen.queryByText("測試棚 10")).not.toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole("button", { name: "2" }));
+
+    expect(screen.getByText(/共 12 筆，第 11–12 筆/)).toBeInTheDocument();
+    expect(screen.getByText("測試棚 10")).toBeInTheDocument();
+    expect(screen.queryByText("自然光棚 A")).not.toBeInTheDocument();
+  });
+});

@@ -6,6 +6,7 @@ import CalendarActions from "@/components/calendarActions/CalendarActions";
 import EmptyState from "@/components/states/EmptyState";
 import ErrorState from "@/components/states/ErrorState";
 import LoadingState from "@/components/states/LoadingState";
+import BookingPagination from "@/pages/admin/components/BookingPagination";
 import { useBreakpoint } from "@/hooks/useBreakpoint";
 import { useSearchBookingsQuery, useCancelBookingMutation } from "@/services/bookingApi.generated";
 import "@/services/bookingTags";
@@ -48,6 +49,10 @@ const MyBookings = () => {
   const { id, isLoggedIn } = useSelector(state => state.auth);
 
   const [activeTab, setActiveTab]       = useState("all");
+
+  const [page, setPage] = useState(1); // 從 1 開始，與後台分頁一致
+
+  const [rowsPerPage, setRowsPerPage] = useState(10);
   const [confirmingId, setConfirmingId] = useState(null);
   const [reviewingBooking, setReviewingBooking] = useState(null);
   const [toast, setToast]              = useState({ show: false, msg: "", ok: true });
@@ -90,6 +95,11 @@ const MyBookings = () => {
   const filtered = activeTab === "all"
     ? bookings
     : bookings.filter((b) => b.status === activeTab);
+
+  // 前端分頁：後端一次回傳全部，這裡只切出目前這一頁
+  const totalPages = Math.ceil(filtered.length / rowsPerPage) || 1;
+  const currentPage = Math.min(page, totalPages); // 取消預約後筆數變少，避免停在不存在的頁
+  const pagedBookings = filtered.slice((currentPage - 1) * rowsPerPage, currentPage * rowsPerPage);
 
   // 各狀態數量（for tab badge）
   const counts = bookings.reduce((acc, b) => {
@@ -143,7 +153,7 @@ const MyBookings = () => {
             return (
               <button
                 key={key}
-                onClick={() => setActiveTab(key)}
+                onClick={() => { setActiveTab(key); setPage(1); }}
                 aria-pressed={isActive}
                 style={{
                   padding: isMobile ? "7px 10px" : "7px 18px", border: "none", borderRadius: 7,
@@ -187,7 +197,7 @@ const MyBookings = () => {
           />
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-            {filtered.map((b, idx) => (
+            {pagedBookings.map((b, idx) => (
               <div
                 key={b.id}
                 style={{
@@ -272,6 +282,16 @@ const MyBookings = () => {
               </div>
             ))}
           </div>
+        )}
+        {!isLoading && !bookingsError && filtered.length > 0 && (
+          <BookingPagination
+            page={currentPage}
+            totalPages={totalPages}
+            total={filtered.length}
+            rowsPerPage={rowsPerPage}
+            onPageChange={setPage}
+            onRowsPerPageChange={(value) => { setRowsPerPage(value); setPage(1); }}
+          />
         )}
         </div>
       </div>

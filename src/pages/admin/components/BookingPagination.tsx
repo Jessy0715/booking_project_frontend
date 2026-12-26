@@ -26,7 +26,7 @@ const BookingPagination = ({ page, totalPages, total, rowsPerPage, onPageChange,
         共 {total} 筆，第 {firstRow}–{lastRow} 筆
       </span>
       <div className="admin-pagination__controls">
-        <label style={{ display: "inline-flex", alignItems: "center" }}>
+        <label style={{ display: "inline-flex", alignItems: "center", marginRight: 8 }}>
           每頁：
           <select
             value={rowsPerPage}

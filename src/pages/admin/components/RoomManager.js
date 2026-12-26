@@ -192,7 +192,7 @@ const RoomManager = ({ roomKeyword, onKeywordChange }) => {
             <select
               value={roomRowsPerPage}
               onChange={(e) => { setRoomRowsPerPage(Number(e.target.value)); setRoomPage(0); }}
-              style={{ border: "1px solid var(--border)", borderRadius: 6, padding: "3px 6px", fontSize: 12, fontFamily: "var(--font-sans)", background: "var(--surface)", color: "var(--text)", outline: "none" }}
+              style={{ border: "1px solid var(--border)", borderRadius: 6, padding: "3px 6px", fontSize: 12, fontFamily: "var(--font-sans)", background: "var(--surface)", color: "var(--text)", outline: "none", marginRight: 8 }}
             >
               {[5, 10, 20].map((n) => <option key={n} value={n}>{n} 筆</option>)}
             </select>

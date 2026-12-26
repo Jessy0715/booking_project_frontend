@@ -402,7 +402,7 @@ const Room = () => {
 
       {/* ── 分頁 ──────────────────────────────────────────────── */}
       {totalPages > 1 && (
-        <div style={{ display: "flex", justifyContent: "flex-end", flexWrap: "wrap", gap: 6, marginTop: 24 }}>
+        <div className="room-pagination" style={{ display: "flex", justifyContent: "flex-end", flexWrap: "wrap", gap: 6, marginTop: 24 }}>
           <button className="pg-btn" disabled={currentPage === 1} onClick={() => handlePageChange(currentPage - 1)}>‹</button>
           {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
             <button

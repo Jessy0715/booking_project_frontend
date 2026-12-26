@@ -228,5 +228,7 @@ body {
   .date-range-field { flex-direction: column; align-items: stretch !important; min-width: 0; }
   .date-range-field input { width: 100%; min-width: 0; box-sizing: border-box; }
   .date-range-reset { grid-column: 1 / -1; }
+  /* 精選空間分頁：手機置中（桌機維持靠右） */
+  .room-pagination { justify-content: center !important; }
   .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
 }
